@@ -153,6 +153,23 @@ public class BookingQuote
 /// <summary>The admin dashboard cards.</summary>
 public class DashboardKpis
 {
+    public DateTime BusinessDate { get; set; }
+    public DateTime AsOfUtc { get; set; }
+    public decimal RecordedPaymentsToday { get; set; }
+    public decimal RecordedPaymentsTotal { get; set; }
+    public decimal GrossBookingValue { get; set; }
+    public decimal GrossBookingValueToday { get; set; }
+    public decimal GrossBookingValue30Days { get; set; }
+    public int NewReservationsToday { get; set; }
+    public int ActiveReservations { get; set; }
+    public int ActiveReservationsToday { get; set; }
+    public int TotalReservations { get; set; }
+    public int CancellationsToday { get; set; }
+    public decimal OutstandingBalance { get; set; }
+    public int OutstandingBookingCount { get; set; }
+    public int OtherCurrencyBookingCount { get; set; }
+    public int OtherCurrencyPaymentCount { get; set; }
+
     public decimal TotalRevenue { get; set; }
     public decimal Revenue30Days { get; set; }
     public int ConfirmedCount { get; set; }

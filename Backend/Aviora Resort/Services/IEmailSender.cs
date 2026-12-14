@@ -24,6 +24,10 @@ public interface IEmailSender
         string? replyTo = null,
         CancellationToken cancellationToken = default);
 
+    Task<EmailResult> SendWithPdfAsync(string toAddress, string toName, string subject,
+        string htmlBody, string plainTextBody, byte[] pdf, string filename,
+        CancellationToken cancellationToken = default);
+
     /// <summary>False when no SMTP host is configured — the caller can say so plainly.</summary>
     bool IsConfigured { get; }
 }

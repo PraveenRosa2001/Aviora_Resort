@@ -236,12 +236,19 @@ export const registerUser = (form) => async (dispatch) => {
 // POST /api/auth/logout
 // Name kept as logout so UserDropdownMenu, MobileMenuOverlay and
 // AdminDashboard need no change.
-export const logout = () => async (dispatch) => {
-  try {
-    await apiClient.post('/auth/logout');
-  } catch (e) {
-    // The JWT is stateless, so a failed call does not block signing out.
-  }
+export const logout = () => (dispatch, getState) => {
+  const token = getState()?.auth?.token;
+  // Notify the server in the background with the current token so slow or
+  // offline responses never block or delay signing out in the UI.
+  apiClient
+    .post(
+      '/auth/logout',
+      undefined,
+      token ? { headers: { Authorization: `Bearer ${token}` } } : undefined,
+    )
+    .catch(() => {
+      // The JWT is stateless, so a failed call does not block signing out.
+    });
   dispatch(logoutSuccess());
   // Completely reset RTK Query cache so the next user sees only their own data
   dispatch(roomsApi.util.resetApiState());

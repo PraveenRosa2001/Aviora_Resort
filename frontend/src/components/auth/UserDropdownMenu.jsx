@@ -54,8 +54,8 @@ export default function UserDropdownMenu({ isNavSolid = false }) {
 
   const handleLogout = () => {
     setIsOpen(false);
+    navigate("/", { replace: true });
     dispatch(logout());
-    navigate("/");
   };
 
   return (

@@ -84,18 +84,9 @@ public class BookingService : IBookingService
             return ServiceResult<CreateBookingResultDto>.Fail(
                 "Payment method must be either 'card' or 'resort'.", 400);
 
-        // Card details are not stored beyond the holder name and last four
-        // digits. If a client sends a full PAN by mistake, keep the tail only
-        // rather than writing it to the database.
-        if (!string.IsNullOrWhiteSpace(request.CardLast4))
-        {
-            var digits = new string(request.CardLast4.Where(char.IsDigit).ToArray());
-            request.CardLast4 = digits.Length > 4 ? digits[^4..] : digits;
-        }
-
-        if (request.PaymentMethod == "card" && string.IsNullOrWhiteSpace(request.CardHolderName))
-            return ServiceResult<CreateBookingResultDto>.Fail(
-                "The cardholder name is required when paying by card.", 400);
+        // No online gateway is configured. Never accept card details or infer payment from selection.
+        request.CardHolderName = null;
+        request.CardLast4 = null;
 
         var (status, referenceId, message) = await _bookings.CreateAsync(userId, request);
 
@@ -214,12 +205,50 @@ public class BookingService : IBookingService
         };
     }
 
+    public async Task<ServiceResult<string>> RecordPaymentAsync(
+        string referenceId, RecordBookingPaymentDto request, int adminUserId)
+    {
+        if (adminUserId <= 0)
+            return ServiceResult<string>.Fail("A valid staff identity is required.", 403);
+        if (string.IsNullOrWhiteSpace(referenceId) || referenceId.Length > 20 ||
+            string.IsNullOrWhiteSpace(request.ReceiptReference) || request.ExpectedAmount <= 0 ||
+            decimal.Round(request.ExpectedAmount, 2) != request.ExpectedAmount)
+            return ServiceResult<string>.Fail("A valid booking, receipt reference and exact amount are required.", 400);
+        var status = await _bookings.RecordPaymentAsync(referenceId.Trim(), adminUserId, request);
+        return status switch
+        {
+            1 => ServiceResult<string>.Ok("Payment receipt recorded successfully."),
+            -1 => ServiceResult<string>.Fail("Reservation not found.", 404),
+            -2 => ServiceResult<string>.Fail("This payment is already recorded or cannot be settled in its current status.", 409),
+            -3 => ServiceResult<string>.Fail("A valid staff identity and receipt reference are required.", 400),
+            -4 => ServiceResult<string>.Fail("Payment details do not match the booking or require manual reconciliation. Refresh and verify the receipt.", 409),
+            -5 => ServiceResult<string>.Fail("This receipt reference is already used by another payment.", 409),
+            _ => ServiceResult<string>.Fail("Payment could not be recorded.", 500)
+        };
+    }
+
     public async Task<ServiceResult<DashboardKpisDto>> GetKpisAsync()
     {
         var k = await _bookings.GetKpisAsync();
 
         return ServiceResult<DashboardKpisDto>.Ok(new DashboardKpisDto
         {
+            BusinessDate = k.BusinessDate.ToString(DateFmt, System.Globalization.CultureInfo.InvariantCulture),
+            AsOfUtc = k.AsOfUtc.ToString(StampFmt, System.Globalization.CultureInfo.InvariantCulture),
+            RecordedPaymentsToday = k.RecordedPaymentsToday,
+            RecordedPaymentsTotal = k.RecordedPaymentsTotal,
+            GrossBookingValue = k.GrossBookingValue,
+            GrossBookingValueToday = k.GrossBookingValueToday,
+            GrossBookingValue30Days = k.GrossBookingValue30Days,
+            NewReservationsToday = k.NewReservationsToday,
+            ActiveReservations = k.ActiveReservations,
+            ActiveReservationsToday = k.ActiveReservationsToday,
+            TotalReservations = k.TotalReservations,
+            CancellationsToday = k.CancellationsToday,
+            OutstandingBalance = k.OutstandingBalance,
+            OutstandingBookingCount = k.OutstandingBookingCount,
+            OtherCurrencyBookingCount = k.OtherCurrencyBookingCount,
+            OtherCurrencyPaymentCount = k.OtherCurrencyPaymentCount,
             TotalRevenue = k.TotalRevenue,
             Revenue30Days = k.Revenue30Days,
             ConfirmedCount = k.ConfirmedCount,

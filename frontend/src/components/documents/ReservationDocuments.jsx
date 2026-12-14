@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useSelector } from 'react-redux';
 import { FileText, Printer, Loader2 } from 'lucide-react';
 import { selectCurrentUser } from '../../features/auth/authSlice';
+import { roomsApi } from '../../features/rooms/roomsApi';
 
 /* --------------------------------------------------------------------------
    Executive-Grade Printable Invoices & Documents for Aviora Resort.
@@ -744,39 +745,27 @@ function InvoiceFooterBlocks({
    Document 1: StayVoucher / Guest Villa Booking Invoice
    -------------------------------------------------------------------------- */
 
-export function StayVoucher({ booking }) {
+export function StayVoucher({ booking, isAdmin = false, summaryOnly = false }) {
   const currentUser = useSelector(selectCurrentUser);
-  const guest = resolveGuestDetails(booking, currentUser);
+  const guest = resolveGuestDetails(booking, isAdmin ? null : currentUser);
   const nights = Number(booking.nights) || 1;
 
-  // Breakdown calculation
-  const roomBase = Number(booking.roomSubtotal) || Number(booking.finalTotal) || 0;
-  const unitNightRate = roomBase > 0 ? roomBase / nights : 0;
-  const addons = booking.addons || [];
-  const addonsTotal = addons.reduce((sum, a) => sum + (Number(a.lineTotal) || 0), 0);
+  const addons = Array.isArray(booking.addons) ? booking.addons : [];
+  const taxes = Array.isArray(booking.taxes) ? booking.taxes : [];
+  const total = Number(booking.finalTotal);
+  const cents = (value) => Math.round(Number(value) * 100);
+  const hasBreakdown = !summaryOnly && ['roomSubtotal', 'addonsTotal', 'discountAmount', 'netSubtotal', 'taxTotal', 'finalTotal'].every((k) => booking[k] != null && Number.isFinite(Number(booking[k]))) &&
+    addons.every((a) => a.lineTotal != null && Number.isFinite(Number(a.lineTotal))) && taxes.every((t) => t.taxAmount != null && Number.isFinite(Number(t.taxAmount))) &&
+    addons.reduce((sum, a) => sum + cents(a.lineTotal), 0) === cents(booking.addonsTotal) &&
+    taxes.reduce((sum, t) => sum + cents(t.taxAmount), 0) === cents(booking.taxTotal) &&
+    cents(booking.roomSubtotal) + cents(booking.addonsTotal) - cents(booking.discountAmount) === cents(booking.netSubtotal) &&
+    cents(booking.netSubtotal) + cents(booking.taxTotal) === cents(booking.finalTotal);
+  const roomBase = hasBreakdown ? Number(booking.roomSubtotal) : 0;
+  const unitNightRate = roomBase / nights;
+  const addonsTotal = hasBreakdown ? Number(booking.addonsTotal) : 0;
   const subTotal = roomBase + addonsTotal;
-  const discount = Number(booking.discountAmount) || 0;
-  const netSubtotal = booking.netSubtotal ? Number(booking.netSubtotal) : subTotal - discount;
-
-  // Compute or extract 10% service charge and taxes
-  let serviceCharge = 0;
-  let governmentTaxes = 0;
-
-  if (booking.taxes && Array.isArray(booking.taxes) && booking.taxes.length > 0) {
-    const scTax = booking.taxes.find(
-      (t) => t.code?.toLowerCase().includes('service') || t.displayName?.toLowerCase().includes('service')
-    );
-    serviceCharge = scTax ? Number(scTax.taxAmount) : netSubtotal * 0.1;
-    governmentTaxes = booking.taxes
-      .filter((t) => t !== scTax)
-      .reduce((sum, t) => sum + Number(t.taxAmount || 0), 0);
-  } else {
-    // Standard hospitality breakdown fallback
-    serviceCharge = netSubtotal * 0.1;
-    governmentTaxes = Math.max(0, Number(booking.finalTotal || 0) - (netSubtotal + serviceCharge));
-  }
-
-  const grandTotal = Number(booking.finalTotal) || (netSubtotal + serviceCharge + governmentTaxes);
+  const discount = hasBreakdown ? Number(booking.discountAmount) : 0;
+  const grandTotal = Number.isFinite(total) && booking.finalTotal != null ? total : null;
 
   let rowCounter = 1;
 
@@ -821,6 +810,7 @@ export function StayVoucher({ booking }) {
       </div>
 
       {/* 6. Itemized Services Table */}
+      {hasBreakdown ? <>
       <table className="avoid-break" style={{ width: '100%', marginBottom: '6pt' }}>
         <thead>
           <tr style={{ backgroundColor: '#000000', color: '#ffffff' }}>
@@ -939,25 +929,12 @@ export function StayVoucher({ booking }) {
               </tr>
             )}
 
-            <tr>
-              <td style={{ padding: '3pt 6pt', textAlign: 'right', color: '#4b5563' }}>
-                Service Charge (10%):
-              </td>
-              <td className="num" style={{ padding: '3pt 6pt', color: '#4b5563' }}>
-                {money(serviceCharge, booking.currency)}
-              </td>
-            </tr>
-
-            {governmentTaxes > 0 && (
-              <tr>
-                <td style={{ padding: '3pt 6pt', textAlign: 'right', color: '#4b5563' }}>
-                  Govt Taxes &amp; Tourism VAT:
-                </td>
-                <td className="num" style={{ padding: '3pt 6pt', color: '#4b5563' }}>
-                  {money(governmentTaxes, booking.currency)}
-                </td>
+            {taxes.map((tax, index) => (
+              <tr key={index}>
+                <td style={{ padding: '3pt 6pt', textAlign: 'right', color: '#4b5563' }}>{tax.displayName || tax.code || 'Recorded tax'}:</td>
+                <td className="num" style={{ padding: '3pt 6pt', color: '#4b5563' }}>{money(tax.taxAmount, booking.currency)}</td>
               </tr>
-            )}
+            ))}
 
             <tr>
               <td
@@ -988,6 +965,12 @@ export function StayVoucher({ booking }) {
           </tbody>
         </table>
       </div>
+
+      </> : <div className="avoid-break" style={{ border: '1px solid #e5e7eb', padding: '10pt', marginBottom: '8pt' }}>
+        <div style={{ fontWeight: 700 }}>{guest.villaName} · {nights} night(s)</div>
+        <div style={{ marginTop: '5pt' }}>Recorded reservation total: <strong>{grandTotal == null ? 'Unavailable' : money(grandTotal, booking.currency)}</strong></div>
+        <div style={{ marginTop: '5pt', fontSize: '8pt' }}>Reservation summary only. Itemized charges are unavailable or require reconciliation. Do not use this summary as an itemized tax invoice.</div>
+      </div>}
 
       {/* 8. Guest Special Requests Box (If any) */}
       {guest.specialRequests && (
@@ -1029,12 +1012,12 @@ export function StayVoucher({ booking }) {
         paymentMethod={
           booking.payment?.method === 'card'
             ? 'Credit / Debit Card'
-            : 'Payable at Resort upon Check-out'
+            : booking.payment?.method === 'resort' ? 'Pay at Resort' : 'Payment method unavailable'
         }
         paymentAccount={
-          booking.payment?.cardLast4 ? `Card ending ${booking.payment.cardLast4}` : 'Payable on departure'
+          booking.payment?.status === 'Paid' ? 'Receipt recorded' : 'Payment not confirmed'
         }
-        status={booking.status || 'Confirmed'}
+        status={booking.payment?.status || 'Payment not confirmed'}
         currency={booking.currency || 'LKR'}
         reference={booking.referenceId}
         signatoryTitle="Front Desk & Cashier Auditing"
@@ -1236,10 +1219,10 @@ function StayInvoice({ booking }) {
         paymentMethod={
           booking.payment?.method === 'card'
             ? 'Credit / Debit Card'
-            : 'Direct Resort Folio Settlement'
+            : booking.payment?.method === 'resort' ? 'Pay at Resort' : 'Payment method unavailable'
         }
-        paymentAccount={booking.payment?.cardLast4 ? `Card ending ${booking.payment.cardLast4}` : 'Folio Account'}
-        status="Certified Paid"
+        paymentAccount={booking.payment?.status === 'Paid' ? 'Receipt recorded' : 'Payment not confirmed'}
+        status={booking.payment?.status === "Paid" ? "Payment recorded" : booking.payment?.status === "Unverified" ? "Payment unverified" : "Payment not confirmed"}
         currency={booking.currency || 'LKR'}
         reference={booking.referenceId}
         signatoryTitle="Corporate Financial Controller"
@@ -1723,8 +1706,32 @@ export function DocumentButtons({
 }
 
 /** Convenience wrappers so callers do not assemble the templates themselves. */
+function AdminStayDocuments({ booking, compact }) {
+  const { print, printing, portal } = usePrintDocument();
+  const [getDetails, { isFetching }] = roomsApi.endpoints.getAdminBooking.useLazyQuery();
+  const [preparing, setPreparing] = useState(false);
+  const open = async () => {
+    if (preparing || printing || isFetching) return;
+    setPreparing(true);
+    try {
+      const full = await getDetails(booking.referenceId, false).unwrap();
+      if (!full || full.referenceId !== booking.referenceId) throw new Error('Invalid booking details');
+      print(<StayVoucher booking={full} isAdmin />);
+    } catch {
+      print(<StayVoucher booking={booking} isAdmin summaryOnly />);
+    } finally { setPreparing(false); }
+  };
+  const base = compact ? 'px-2.5 py-1.5 rounded-lg text-[10px]' : 'px-3.5 py-2 rounded-xl text-[11px]';
+  return <><button type="button" onClick={open} disabled={preparing || printing || isFetching}
+    title="Open the original invoice print preview. Choose Save as PDF to download."
+    className={`${base} bg-white border border-primary/30 text-deep-wood font-bold uppercase tracking-wider hover:bg-primary/5 transition-colors cursor-pointer shadow-xs flex items-center gap-1.5 disabled:opacity-50`}>
+    {preparing || printing || isFetching ? <Loader2 size={compact ? 12 : 13} className="animate-spin" /> : <FileText size={compact ? 12 : 13} className="text-primary" />} PDF Invoice
+  </button>{portal}</>;
+}
+
 export function StayDocuments({ booking, isAdmin = false, compact = false }) {
   if (!booking) return null;
+  if (isAdmin) return <AdminStayDocuments booking={booking} compact={compact} />;
 
   return (
     <DocumentButtons
@@ -1746,7 +1753,7 @@ export function TableDocuments({ table, isAdmin = false, compact = false }) {
       invoice={<TableDocket table={table} />}
       isAdmin={isAdmin}
       compact={compact}
-      voucherLabel="PDF Invoice"
+      voucherLabel="Table Voucher"
     />
   );
 }

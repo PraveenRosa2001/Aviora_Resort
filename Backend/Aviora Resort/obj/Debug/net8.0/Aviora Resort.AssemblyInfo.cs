@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Aviora Resort")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93f8ede1fcef5de862a809eb2069a89b02a6ba2a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1be0d4373d77ed965404b6a87e83f423888414e9")]
 [assembly: System.Reflection.AssemblyProductAttribute("Aviora Resort")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Aviora Resort")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

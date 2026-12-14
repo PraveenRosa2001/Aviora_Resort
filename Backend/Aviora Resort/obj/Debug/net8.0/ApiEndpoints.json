@@ -131,6 +131,27 @@
   },
   {
     "ContainingType": "AvioraResort.Controllers.AdminBookingsController",
+    "Method": "RecordPayment",
+    "RelativePath": "api/admin/bookings/{referenceId}/payment/record",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "referenceId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "AvioraResort.Models.DTOs.RecordBookingPaymentDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminBookingsController",
     "Method": "SetStatus",
     "RelativePath": "api/admin/bookings/{referenceId}/status",
     "HttpMethod": "PUT",
@@ -713,6 +734,121 @@
     "IsController": true,
     "Order": 0,
     "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminSettlementController",
+    "Method": "Apply",
+    "RelativePath": "api/admin/settlements/{kind}/{referenceId}/apply",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kind",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "referenceId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "AvioraResort.Controllers.AdminSettlementController\u002BApplyRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminSettlementController",
+    "Method": "InvoiceDiagnostics",
+    "RelativePath": "api/admin/settlements/{kind}/{referenceId}/invoice/diagnostics",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kind",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "referenceId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminSettlementController",
+    "Method": "InvoiceDocument",
+    "RelativePath": "api/admin/settlements/{kind}/{referenceId}/invoice/document",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kind",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "referenceId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminSettlementController",
+    "Method": "SendInvoice",
+    "RelativePath": "api/admin/settlements/{kind}/{referenceId}/invoice/send",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kind",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "referenceId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "resend",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "AvioraResort.Controllers.AdminSettlementController",
+    "Method": "Lookup",
+    "RelativePath": "api/admin/settlements/{kind}/lookup",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "kind",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "request",
+        "Type": "AvioraResort.Controllers.AdminSettlementController\u002BLookupRequest",
+        "IsRequired": true
+      }
+    ],
     "ReturnTypes": []
   },
   {

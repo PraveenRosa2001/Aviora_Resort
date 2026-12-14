@@ -140,6 +140,47 @@
         }
       }
     },
+    "/api/admin/bookings/{referenceId}/payment/record": {
+      "post": {
+        "tags": [
+          "AdminBookings"
+        ],
+        "parameters": [
+          {
+            "name": "referenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordBookingPaymentDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordBookingPaymentDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordBookingPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/admin/bookings/dashboard/kpis": {
       "get": {
         "tags": [
@@ -1188,6 +1229,194 @@
         "parameters": [
           {
             "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/admin/settlements/{kind}/lookup": {
+      "post": {
+        "tags": [
+          "AdminSettlement"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/LookupRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/admin/settlements/{kind}/{referenceId}/apply": {
+      "post": {
+        "tags": [
+          "AdminSettlement"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyRequest"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApplyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/admin/settlements/{kind}/{referenceId}/invoice/send": {
+      "post": {
+        "tags": [
+          "AdminSettlement"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "resend",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/admin/settlements/{kind}/{referenceId}/invoice/diagnostics": {
+      "get": {
+        "tags": [
+          "AdminSettlement"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/admin/settlements/{kind}/{referenceId}/invoice/document": {
+      "get": {
+        "tags": [
+          "AdminSettlement"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "referenceId",
             "in": "path",
             "required": true,
             "schema": {
@@ -2454,6 +2683,43 @@
         },
         "additionalProperties": false
       },
+      "ApplyRequest": {
+        "required": [
+          "action",
+          "amount",
+          "currency"
+        ],
+        "type": "object",
+        "properties": {
+          "action": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
+          "currency": {
+            "minLength": 1,
+            "pattern": "^[A-Z]{3}$",
+            "type": "string"
+          },
+          "confirmed": {
+            "type": "boolean"
+          },
+          "receiptReference": {
+            "maxLength": 80,
+            "type": "string",
+            "nullable": true
+          },
+          "collectionMethod": {
+            "maxLength": 20,
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CancelBookingRequestDto": {
         "type": "object",
         "properties": {
@@ -2813,6 +3079,22 @@
         },
         "additionalProperties": false
       },
+      "LookupRequest": {
+        "required": [
+          "references"
+        ],
+        "type": "object",
+        "properties": {
+          "references": {
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
       "MarkReadDto": {
         "type": "object",
         "properties": {
@@ -2890,6 +3172,33 @@
               "type": "string"
             },
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "RecordBookingPaymentDto": {
+        "required": [
+          "expectedCurrency",
+          "receiptReference"
+        ],
+        "type": "object",
+        "properties": {
+          "receiptReference": {
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^(?![0-9]{13,19}$)[A-Za-z0-9][A-Za-z0-9._/\\-]{0,79}$",
+            "type": "string"
+          },
+          "expectedAmount": {
+            "maximum": 9999999999999999.99,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double"
+          },
+          "expectedCurrency": {
+            "minLength": 1,
+            "pattern": "^[A-Z]{3}$",
+            "type": "string"
           }
         },
         "additionalProperties": false

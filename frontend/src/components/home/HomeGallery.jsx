@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -202,7 +203,7 @@ function GalleryTile({ image, index, onOpen }) {
       className={[
         "group relative overflow-hidden rounded-xl sm:rounded-2xl cursor-pointer text-left",
         "border border-primary/20 hover:border-primary/60 shadow-xs hover:shadow-2xl transition-all duration-500",
-        "h-52 sm:h-64 md:h-72",
+        "h-56 sm:h-64 md:h-72 lg:h-80",
         span === "wide" ? "sm:col-span-3" : "sm:col-span-2",
       ].join(" ")}
     >
@@ -271,15 +272,64 @@ export default function HomeGallery() {
   } = useGetGalleryImagesQuery({ homeOnly: true });
 
   const [managerOpen, setManagerOpen] = useState(false);
-  const [lightbox, setLightbox] = useState(null);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeOffset, setActiveOffset] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
+  const touchStartX = useRef(null);
 
   // Pool of all available active images (combining API images or curated resort fallback pool)
   const allImages =
     images && Array.isArray(images) && images.length > 0
       ? images.filter((i) => i.isActive !== false)
       : DEFAULT_GALLERY_IMAGES;
+
+  const imageCount = allImages.length;
+
+  const lightbox =
+    lightboxIndex !== null ? (allImages[lightboxIndex] ?? null) : null;
+
+  const showPrevLightbox = () => {
+    setLightboxIndex((prev) =>
+      prev === null || imageCount <= 1
+        ? prev
+        : (prev - 1 + imageCount) % imageCount,
+    );
+  };
+
+  const showNextLightbox = () => {
+    setLightboxIndex((prev) =>
+      prev === null || imageCount <= 1 ? prev : (prev + 1) % imageCount,
+    );
+  };
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setLightboxIndex(null);
+      } else if (e.key === "ArrowLeft") {
+        setLightboxIndex((prev) =>
+          prev === null || imageCount <= 1
+            ? prev
+            : (prev - 1 + imageCount) % imageCount,
+        );
+      } else if (e.key === "ArrowRight") {
+        setLightboxIndex((prev) =>
+          prev === null || imageCount <= 1 ? prev : (prev + 1) % imageCount,
+        );
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [lightboxIndex, imageCount]);
 
   // Auto transition slideshow across all available images
   useEffect(() => {
@@ -388,7 +438,9 @@ export default function HomeGallery() {
               key={`tile-${index}-${image.id || image.url}`}
               image={image}
               index={index}
-              onOpen={setLightbox}
+              onOpen={() =>
+                setLightboxIndex((activeOffset + index) % allImages.length)
+              }
             />
           ))}
         </div>
@@ -477,63 +529,160 @@ export default function HomeGallery() {
         )}
       </div>
 
-      {/* Lightbox */}
-      <AnimatePresence>
-        {lightbox && (
-          <div
-            className="fixed inset-0 z-[120] flex items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md"
-            onClick={() => setLightbox(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-w-5xl w-full"
-            >
-              <img
-                src={mediaUrl(lightbox.url)}
-                alt={lightbox.title || ""}
-                className="w-full max-h-[80vh] object-contain rounded-2xl shadow-2xl"
-              />
+      {/* Lightbox (portaled to document.body so it sits above navbar and floating controls) */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {lightbox && (
+              <motion.div
+                key="home-gallery-lightbox"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                className="fixed inset-0 z-[200] flex flex-col justify-between bg-black/95 backdrop-blur-md p-3 sm:p-6 md:p-8 select-none"
+                role="dialog"
+                aria-modal="true"
+                aria-label={lightbox.title || "Gallery photograph"}
+                onClick={() => setLightboxIndex(null)}
+                onTouchStart={(e) => {
+                  touchStartX.current = e.touches[0]?.clientX ?? null;
+                }}
+                onTouchEnd={(e) => {
+                  if (touchStartX.current === null || allImages.length <= 1) {
+                    return;
+                  }
+                  const endX =
+                    e.changedTouches[0]?.clientX ?? touchStartX.current;
+                  const delta = endX - touchStartX.current;
+                  touchStartX.current = null;
+                  if (Math.abs(delta) > 45) {
+                    if (delta > 0) showPrevLightbox();
+                    else showNextLightbox();
+                  }
+                }}
+              >
+                {/* Top Bar */}
+                <div
+                  className="w-full max-w-6xl mx-auto flex items-center justify-between gap-3 shrink-0"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span className="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wider text-white/85 tabular-nums">
+                      {lightboxIndex + 1} / {allImages.length}
+                    </span>
+                    {lightbox.category && (
+                      <span className="px-3 py-1 rounded-full bg-amber-300/15 border border-amber-300/30 text-[10px] font-bold uppercase tracking-widest text-amber-200">
+                        {lightbox.category}
+                      </span>
+                    )}
+                  </div>
 
-              {(lightbox.title || lightbox.caption) && (
-                <div className="mt-4 text-center">
+                  <button
+                    type="button"
+                    onClick={() => setLightboxIndex(null)}
+                    className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/15 hover:bg-white text-white hover:text-deep-wood border border-white/25 flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+                    aria-label="Close fullscreen view"
+                  >
+                    <X size={20} />
+                  </button>
+                </div>
+
+                {/* Main Stage with Left / Right Scroll Controls */}
+                <div
+                  className="relative flex-1 min-h-0 w-full max-w-6xl mx-auto my-3 sm:my-4 flex items-center justify-center gap-2 sm:gap-5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {allImages.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={showPrevLightbox}
+                      className="z-10 shrink-0 absolute left-1 sm:static w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 sm:bg-white/12 hover:bg-white text-white hover:text-deep-wood border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition-all cursor-pointer active:scale-95"
+                      aria-label="Previous photograph"
+                    >
+                      <ChevronLeft size={22} />
+                    </button>
+                  )}
+
+                  <div
+                    className="flex-1 min-w-0 h-full flex items-center justify-center"
+                    onClick={() => setLightboxIndex(null)}
+                  >
+                    <motion.img
+                      key={lightbox.id || lightbox.url}
+                      src={mediaUrl(lightbox.url)}
+                      alt={lightbox.title || "Aviora Resort"}
+                      initial={{ opacity: 0, scale: 0.98 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      onClick={(e) => e.stopPropagation()}
+                      className="max-w-full max-h-full w-auto h-auto object-contain rounded-xl sm:rounded-2xl shadow-2xl"
+                    />
+                  </div>
+
+                  {allImages.length > 1 && (
+                    <button
+                      type="button"
+                      onClick={showNextLightbox}
+                      className="z-10 shrink-0 absolute right-1 sm:static w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/55 sm:bg-white/12 hover:bg-white text-white hover:text-deep-wood border border-white/25 backdrop-blur-md flex items-center justify-center shadow-xl transition-all cursor-pointer active:scale-95"
+                      aria-label="Next photograph"
+                    >
+                      <ChevronRight size={22} />
+                    </button>
+                  )}
+                </div>
+
+                {/* Caption & Dots */}
+                <div
+                  className="w-full max-w-2xl mx-auto text-center shrink-0 px-2"
+                  onClick={(e) => e.stopPropagation()}
+                >
                   {lightbox.title && (
                     <h3
-                      className="text-xl font-bold text-sand italic"
+                      className="text-lg sm:text-2xl font-bold text-sand italic leading-snug"
                       style={{ fontFamily: "var(--font-heading)" }}
                     >
                       {lightbox.title}
                     </h3>
                   )}
                   {lightbox.caption && (
-                    <p className="mt-1 text-xs text-white/70 font-medium max-w-2xl mx-auto leading-relaxed">
+                    <p className="mt-1 text-xs sm:text-sm text-white/75 font-medium leading-relaxed line-clamp-3">
                       {lightbox.caption}
                     </p>
                   )}
+                  {allImages.length > 1 && allImages.length <= 16 && (
+                    <div className="mt-3 flex items-center justify-center gap-1.5 flex-wrap">
+                      {allImages.map((item, idx) => (
+                        <button
+                          key={item.id || idx}
+                          type="button"
+                          onClick={() => setLightboxIndex(idx)}
+                          aria-label={`View photograph ${idx + 1}`}
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            idx === lightboxIndex
+                              ? "w-6 bg-amber-300"
+                              : "w-1.5 bg-white/30 hover:bg-white/60"
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  )}
                 </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setLightbox(null)}
-                className="absolute -top-3 -right-3 w-10 h-10 rounded-full bg-white text-deep-wood flex items-center justify-center shadow-lg cursor-pointer"
-                aria-label="Close"
-              >
-                <X size={20} />
-              </button>
-            </motion.div>
-          </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
 
-      <AnimatePresence>
-        {managerOpen && (
-          <GalleryManager onClose={() => setManagerOpen(false)} />
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {managerOpen && (
+              <GalleryManager onClose={() => setManagerOpen(false)} />
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 }
@@ -640,7 +789,7 @@ function GalleryManager({ onClose }) {
   const homeCount = images.filter((i) => i.showOnHome && i.isActive).length;
 
   return (
-    <div className="fixed inset-0 z-[130] flex items-start justify-center p-4 pt-20 md:pt-10 pb-10 overflow-y-auto bg-black/80 backdrop-blur-md">
+    <div className="fixed inset-0 z-[210] flex items-start justify-center p-4 pt-6 md:pt-10 pb-10 overflow-y-auto bg-black/80 backdrop-blur-md">
       <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -860,7 +1009,7 @@ function GalleryManager({ onClose }) {
       {/* Detail editor */}
       <AnimatePresence>
         {editing && (
-          <div className="fixed inset-0 z-[140] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[220] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}

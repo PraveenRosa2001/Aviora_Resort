@@ -56,8 +56,8 @@ export default function MobileMenuOverlay() {
 
   const handleLogout = () => {
     close();
+    navigate('/', { replace: true });
     dispatch(logout());
-    navigate('/');
   };
 
   return (

@@ -264,6 +264,23 @@ public class UpdateBookingStatusDto
 
 public class DashboardKpisDto
 {
+    public string BusinessDate { get; set; } = string.Empty;
+    public string AsOfUtc { get; set; } = string.Empty;
+    public decimal RecordedPaymentsToday { get; set; }
+    public decimal RecordedPaymentsTotal { get; set; }
+    public decimal GrossBookingValue { get; set; }
+    public decimal GrossBookingValueToday { get; set; }
+    public decimal GrossBookingValue30Days { get; set; }
+    public int NewReservationsToday { get; set; }
+    public int ActiveReservations { get; set; }
+    public int ActiveReservationsToday { get; set; }
+    public int TotalReservations { get; set; }
+    public int CancellationsToday { get; set; }
+    public decimal OutstandingBalance { get; set; }
+    public int OutstandingBookingCount { get; set; }
+    public int OtherCurrencyBookingCount { get; set; }
+    public int OtherCurrencyPaymentCount { get; set; }
+
     public decimal TotalRevenue { get; set; }
     public decimal Revenue30Days { get; set; }
     public int ConfirmedCount { get; set; }
@@ -287,4 +304,14 @@ public class MovementDto
     public string? FlightNumber { get; set; }
     public string? ArrivalTime { get; set; }
     public string? SpecialRequests { get; set; }
+}
+
+public class RecordBookingPaymentDto
+{
+    [Required, MaxLength(80), RegularExpression(@"^(?![0-9]{13,19}$)[A-Za-z0-9][A-Za-z0-9._/\-]{0,79}$")]
+    public string ReceiptReference { get; set; } = string.Empty;
+    [Range(typeof(decimal), "0.01", "9999999999999999.99")]
+    public decimal ExpectedAmount { get; set; }
+    [Required, RegularExpression(@"^[A-Z]{3}$")]
+    public string ExpectedCurrency { get; set; } = string.Empty;
 }

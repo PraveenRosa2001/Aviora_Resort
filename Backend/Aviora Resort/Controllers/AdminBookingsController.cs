@@ -74,9 +74,14 @@ public class AdminBookingsController : ControllerBase
 
     /// <summary>
     /// GET /api/admin/bookings/dashboard/kpis
-    /// Revenue, occupancy, and today's arrivals and departures for the desk.
+    /// Business metrics and today's arrivals and departures for the desk.
     /// </summary>
+    [HttpPost("{referenceId}/payment/record")]
+    public async Task<IActionResult> RecordPayment(string referenceId, [FromBody] RecordBookingPaymentDto request)
+        => FromMessage(await _bookings.RecordPaymentAsync(referenceId, request, AdminUserId));
+
     [HttpGet("dashboard/kpis")]
+    [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
     public async Task<IActionResult> Kpis()
         => FromResult(await _bookings.GetKpisAsync());
 }

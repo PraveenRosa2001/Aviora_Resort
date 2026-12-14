@@ -22,5 +22,7 @@ public interface IBookingRepository
     /// <summary>Status: 1 changed, -1 not found, -2 illegal transition.</summary>
     Task<int> SetStatusAsync(string referenceId, string newStatus, int adminUserId, string? remarks);
 
+    Task<int> RecordPaymentAsync(string referenceId, int adminUserId, RecordBookingPaymentDto request);
+
     Task<DashboardKpis> GetKpisAsync();
 }

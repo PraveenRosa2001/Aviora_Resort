@@ -3,132 +3,56 @@
   "WorkspaceRootPath": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\stayinvoicepdfrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\stayinvoicepdfrenderer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\invoicetemplates\\stayinvoicetemplate.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\invoicetemplates\\stayinvoicetemplate.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\googleauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\googleauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\iuserrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\googleauthdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\googleauthdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\googleauthsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\googleauthsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\igoogleauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\igoogleauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\registerrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\registerrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\resetpasswordrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\resetpasswordrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\iauthservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\passwordresetdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\passwordresetdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\securitysettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\securitysettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\passwordresetemailtemplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\passwordresetemailtemplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\inquiryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\inquiryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\inquirydtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\inquirydtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\entities\\inquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\entities\\inquiry.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\inquiryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\inquiryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\iinquiryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\iinquiryservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\controllers\\admininquiriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\controllers\\admininquiriescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\iinquiryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\iinquiryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\iinventoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\iinventoryrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\inquiryemailtemplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\inquiryemailtemplate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\controllers\\adminsettlementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\controllers\\adminsettlementcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\smtpemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\smtpemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\controllers\\adminbookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\controllers\\adminbookingscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\iemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\iemailsender.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\resortsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\resortsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\ibookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\emailsettings.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\services\\bookingservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\ibookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\repositories\\bookingrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\dtos\\bookingdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\dtos\\bookingdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|d:\\aviora resort project\\aviora-resort\\backend\\aviora resort\\models\\entities\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{BDA5A870-0B7B-49E0-B3F9-1942688E18CA}|Aviora Resort\\Aviora Resort.csproj|solutionrelative:aviora resort\\models\\entities\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -138,392 +62,176 @@
       "DocumentGroups": [
         {
           "DockedWidth": 61,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "User.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\User.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\Entities\\User.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\User.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\Entities\\User.cs",
-              "ViewState": "AgIAAFMAAAAAAAAAAAAAAFgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-18T05:33:53.918Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "GoogleAuthDtos.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\GoogleAuthDtos.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\GoogleAuthDtos.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\GoogleAuthDtos.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\GoogleAuthDtos.cs",
-              "ViewState": "AgIAAAcAAAAAAAAAAAAqwB0AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-18T05:33:31.218Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "GoogleAuthSettings.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\GoogleAuthSettings.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\GoogleAuthSettings.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\GoogleAuthSettings.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\GoogleAuthSettings.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-18T05:33:03.094Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "IGoogleAuthService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IGoogleAuthService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\IGoogleAuthService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IGoogleAuthService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\IGoogleAuthService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-18T05:32:38.723Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "GoogleAuthService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\GoogleAuthService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\GoogleAuthService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\GoogleAuthService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\GoogleAuthService.cs",
-              "ViewState": "AgIAAGsBAAAAAAAAAAAqwIEBAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-18T05:32:11.501Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "RegisterRequestDto.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\RegisterRequestDto.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\RegisterRequestDto.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\RegisterRequestDto.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\RegisterRequestDto.cs",
-              "ViewState": "AgIAABgAAAAAAAAAAAA2wCsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:11:02.651Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "ResetPasswordRequestDto.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\ResetPasswordRequestDto.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\ResetPasswordRequestDto.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\ResetPasswordRequestDto.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\ResetPasswordRequestDto.cs",
-              "ViewState": "AgIAABMAAAAAAAAAAAAQwBcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:10:46.567Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AuthController.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AuthController.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Controllers\\AuthController.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AuthController.cs",
-              "RelativeToolTip": "Aviora Resort\\Controllers\\AuthController.cs",
-              "ViewState": "AgIAABwBAAAAAAAAAAAcwC8BAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:09:59.31Z",
+              "DocumentIndex": 1,
+              "Title": "StayInvoiceTemplate.js",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\InvoiceTemplates\\StayInvoiceTemplate.js",
+              "RelativeDocumentMoniker": "Aviora Resort\\InvoiceTemplates\\StayInvoiceTemplate.js",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\InvoiceTemplates\\StayInvoiceTemplate.js",
+              "RelativeToolTip": "Aviora Resort\\InvoiceTemplates\\StayInvoiceTemplate.js",
+              "ViewState": "AgIAAMYCAAAAAAAAAAAAAOQCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-12-14T12:24:55.335Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "AuthService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\AuthService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\AuthService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\AuthService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\AuthService.cs",
-              "ViewState": "AgIAAI8BAAAAAAAAAADwv5YBAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "StayInvoicePdfRenderer.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\StayInvoicePdfRenderer.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Services\\StayInvoicePdfRenderer.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\StayInvoicePdfRenderer.cs",
+              "RelativeToolTip": "Aviora Resort\\Services\\StayInvoicePdfRenderer.cs",
+              "ViewState": "AgIAAJsAAAAAAAAAAAAAALsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:09:28.903Z"
+              "WhenOpened": "2026-12-14T12:22:40.929Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "IAuthService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IAuthService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\IAuthService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IAuthService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\IAuthService.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAA2wBcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:08:47.514Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "UserRepository.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\UserRepository.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\UserRepository.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\UserRepository.cs",
-              "RelativeToolTip": "Aviora Resort\\Repositories\\UserRepository.cs",
-              "ViewState": "AgIAAIkBAAAAAAAAAAAuwI4BAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:08:24.237Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "IUserRepository.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IUserRepository.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\IUserRepository.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IUserRepository.cs",
-              "RelativeToolTip": "Aviora Resort\\Repositories\\IUserRepository.cs",
-              "ViewState": "AgIAAHIAAAAAAAAAAAAxwHgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:07:24.633Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "PasswordResetDtos.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\PasswordResetDtos.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\PasswordResetDtos.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\PasswordResetDtos.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\PasswordResetDtos.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:07:03.036Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "SecuritySettings.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SecuritySettings.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\SecuritySettings.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SecuritySettings.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\SecuritySettings.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:06:37.793Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "PasswordResetEmailTemplate.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\PasswordResetEmailTemplate.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\PasswordResetEmailTemplate.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\PasswordResetEmailTemplate.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\PasswordResetEmailTemplate.cs",
-              "ViewState": "AgIAAMcAAAAAAAAAAAAswOsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-17T04:06:17.075Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 25,
-              "Title": "launchSettings.json",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Properties\\launchSettings.json",
-              "RelativeDocumentMoniker": "Aviora Resort\\Properties\\launchSettings.json",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Properties\\launchSettings.json",
-              "RelativeToolTip": "Aviora Resort\\Properties\\launchSettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-09-16T11:05:25.92Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 24,
-              "Title": "IInventoryRepository.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IInventoryRepository.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\IInventoryRepository.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IInventoryRepository.cs",
-              "RelativeToolTip": "Aviora Resort\\Repositories\\IInventoryRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:38:35.551Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 26,
-              "Title": "InquiryEmailTemplate.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\InquiryEmailTemplate.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\InquiryEmailTemplate.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\InquiryEmailTemplate.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\InquiryEmailTemplate.cs",
-              "ViewState": "AgIAANEAAAAAAAAAAAAswPUAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:25:27.522Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 27,
-              "Title": "SmtpEmailSender.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SmtpEmailSender.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\SmtpEmailSender.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SmtpEmailSender.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\SmtpEmailSender.cs",
-              "ViewState": "AgIAAFAAAAAAAAAAAAAswHQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:24:50.379Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 6,
               "Title": "IEmailSender.cs",
               "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IEmailSender.cs",
               "RelativeDocumentMoniker": "Aviora Resort\\Services\\IEmailSender.cs",
               "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IEmailSender.cs",
               "RelativeToolTip": "Aviora Resort\\Services\\IEmailSender.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwCAAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:24:27.769Z"
+              "WhenOpened": "2026-12-14T12:21:57.744Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
-              "Title": "ResortSettings.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\ResortSettings.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\ResortSettings.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\ResortSettings.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\ResortSettings.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:24:07.352Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 30,
-              "Title": "EmailSettings.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\EmailSettings.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\EmailSettings.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\EmailSettings.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\EmailSettings.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAA9wC8AAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T10:23:39.022Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\appsettings.json",
               "RelativeDocumentMoniker": "Aviora Resort\\appsettings.json",
               "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\appsettings.json",
               "RelativeToolTip": "Aviora Resort\\appsettings.json",
-              "ViewState": "AgIAAI0AAAAAAAAAAAAUwJEAAABJAAAAAAAAAA==",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAAAHkAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-09-16T05:01:53.64Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 22,
-              "Title": "AdminInquiriesController.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminInquiriesController.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Controllers\\AdminInquiriesController.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminInquiriesController.cs",
-              "RelativeToolTip": "Aviora Resort\\Controllers\\AdminInquiriesController.cs",
-              "ViewState": "AgIAAE4AAAAAAAAAAAAswHIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:46:01.215Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 31,
-              "Title": "ContactController.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\ContactController.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Controllers\\ContactController.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\ContactController.cs",
-              "RelativeToolTip": "Aviora Resort\\Controllers\\ContactController.cs",
-              "ViewState": "AgIAADgAAAAAAAAAAAAswFwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:45:39.85Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
-              "Title": "InquiryService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\InquiryService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\InquiryService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\InquiryService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\InquiryService.cs",
-              "ViewState": "AgIAAFIBAAAAAAAAAAAgwG0BAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:45:09.419Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "IInquiryService.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IInquiryService.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Services\\IInquiryService.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IInquiryService.cs",
-              "RelativeToolTip": "Aviora Resort\\Services\\IInquiryService.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:44:52.299Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 20,
-              "Title": "InquiryRepository.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\InquiryRepository.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\InquiryRepository.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\InquiryRepository.cs",
-              "RelativeToolTip": "Aviora Resort\\Repositories\\InquiryRepository.cs",
-              "ViewState": "AgIAAOAAAAAAAAAAAAAwwPAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:44:30.722Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 23,
-              "Title": "IInquiryRepository.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IInquiryRepository.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\IInquiryRepository.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IInquiryRepository.cs",
-              "RelativeToolTip": "Aviora Resort\\Repositories\\IInquiryRepository.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAiwCAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:44:06.863Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
-              "Title": "InquiryDtos.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\InquiryDtos.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\InquiryDtos.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\InquiryDtos.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\InquiryDtos.cs",
-              "ViewState": "AgIAAJYAAAAAAAAAAAAQwKAAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:43:44.182Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 19,
-              "Title": "Inquiry.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\Inquiry.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Models\\Entities\\Inquiry.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\Inquiry.cs",
-              "RelativeToolTip": "Aviora Resort\\Models\\Entities\\Inquiry.cs",
-              "ViewState": "AgIAAC4AAAAAAAAAAAA9wFIAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-09-16T04:43:19.435Z"
+              "WhenOpened": "2026-12-14T10:16:49.335Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 3,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Program.cs",
-              "RelativeDocumentMoniker": "Aviora Resort\\Program.cs",
-              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Program.cs",
-              "RelativeToolTip": "Aviora Resort\\Program.cs",
-              "ViewState": "AgIAAKYCAAAAAAAAAAAqwMICAAAKAAAAAAAAAA==",
+              "Title": "SmtpEmailSender.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SmtpEmailSender.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Services\\SmtpEmailSender.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\SmtpEmailSender.cs",
+              "RelativeToolTip": "Aviora Resort\\Services\\SmtpEmailSender.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAAAM4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-30T10:36:18.278Z"
+              "WhenOpened": "2026-12-14T10:04:15.123Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AdminSettlementController.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminSettlementController.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Controllers\\AdminSettlementController.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminSettlementController.cs",
+              "RelativeToolTip": "Aviora Resort\\Controllers\\AdminSettlementController.cs",
+              "ViewState": "AgIAAKgBAAAAAAAAAAAAAMcBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T10:03:10.152Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "IBookingService.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IBookingService.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Services\\IBookingService.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\IBookingService.cs",
+              "RelativeToolTip": "Aviora Resort\\Services\\IBookingService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAAABMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T09:24:33.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IBookingRepository.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IBookingRepository.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\IBookingRepository.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\IBookingRepository.cs",
+              "RelativeToolTip": "Aviora Resort\\Repositories\\IBookingRepository.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAIwBsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T09:23:51.193Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "BookingRepository.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\BookingRepository.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Repositories\\BookingRepository.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Repositories\\BookingRepository.cs",
+              "RelativeToolTip": "Aviora Resort\\Repositories\\BookingRepository.cs",
+              "ViewState": "AgIAAIMBAAAAAAAAAAAAwJ4BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:07:26.283Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "BookingDtos.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\BookingDtos.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Models\\DTOs\\BookingDtos.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\DTOs\\BookingDtos.cs",
+              "RelativeToolTip": "Aviora Resort\\Models\\DTOs\\BookingDtos.cs",
+              "ViewState": "AgIAACIBAAAAAAAAAAAxwD0BAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:07:13.979Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\Booking.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Models\\Entities\\Booking.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Models\\Entities\\Booking.cs",
+              "RelativeToolTip": "Aviora Resort\\Models\\Entities\\Booking.cs",
+              "ViewState": "AgIAAMIAAAAAAAAAAAAQwMYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:06:52.476Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "BookingService.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\BookingService.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Services\\BookingService.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Services\\BookingService.cs",
+              "RelativeToolTip": "Aviora Resort\\Services\\BookingService.cs",
+              "ViewState": "AgIAAHsBAAAAAAAAAAAAwJYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:06:34.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AdminBookingsController.cs",
+              "DocumentMoniker": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminBookingsController.cs",
+              "RelativeDocumentMoniker": "Aviora Resort\\Controllers\\AdminBookingsController.cs",
+              "ToolTip": "D:\\Aviora Resort Project\\aviora-resort\\Backend\\Aviora Resort\\Controllers\\AdminBookingsController.cs",
+              "RelativeToolTip": "Aviora Resort\\Controllers\\AdminBookingsController.cs",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAwEQAAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-14T08:06:26.648Z",
+              "EditorCaption": ""
             }
           ]
         }

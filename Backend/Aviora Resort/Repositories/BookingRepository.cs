@@ -342,22 +342,51 @@ public class BookingRepository : IBookingRepository
             p.AddWithValue("@Remarks", (object?)remarks ?? DBNull.Value);
         });
 
+    public Task<int> RecordPaymentAsync(string referenceId, int adminUserId, RecordBookingPaymentDto request) =>
+        _db.ExecuteScalarAsync<int>("dbo.usp_Admin_Booking_RecordPayment", p =>
+        {
+            p.AddWithValue("@ReferenceId", referenceId);
+            p.AddWithValue("@AdminUserId", adminUserId);
+            p.AddWithValue("@ReceiptReference", request.ReceiptReference.Trim());
+            var amount = p.Add("@ExpectedAmount", SqlDbType.Decimal);
+            amount.Precision = 18;
+            amount.Scale = 2;
+            amount.Value = request.ExpectedAmount;
+            p.AddWithValue("@ExpectedCurrency", request.ExpectedCurrency);
+        });
+
     public Task<DashboardKpis> GetKpisAsync() =>
         _db.QueryMultipleAsync("dbo.usp_Admin_Dashboard_Kpis", null, async rd =>
         {
             var kpis = new DashboardKpis();
 
-            if (await rd.ReadAsync())
-            {
-                kpis.TotalRevenue = rd.GetDecimal("TotalRevenue");
-                kpis.Revenue30Days = rd.GetDecimal("Revenue30Days");
-                kpis.ConfirmedCount = rd.GetInt("ConfirmedCount");
-                kpis.InHouseCount = rd.GetInt("InHouseCount");
-                kpis.ArrivalsToday = rd.GetInt("ArrivalsToday");
-                kpis.DeparturesToday = rd.GetInt("DeparturesToday");
-                kpis.Cancellations30Days = rd.GetInt("Cancellations30Days");
-                kpis.OccupancyToday = rd.GetDecimal("OccupancyToday");
-            }
+            if (!await rd.ReadAsync())
+                throw new InvalidOperationException("Dashboard KPI procedure returned no summary row.");
+
+            kpis.BusinessDate = rd.GetDate("BusinessDate");
+            kpis.AsOfUtc = rd.GetDate("AsOfUtc");
+            kpis.RecordedPaymentsToday = rd.GetDecimal("RecordedPaymentsToday");
+            kpis.RecordedPaymentsTotal = rd.GetDecimal("RecordedPaymentsTotal");
+            kpis.GrossBookingValue = rd.GetDecimal("GrossBookingValue");
+            kpis.GrossBookingValueToday = rd.GetDecimal("GrossBookingValueToday");
+            kpis.GrossBookingValue30Days = rd.GetDecimal("GrossBookingValue30Days");
+            kpis.NewReservationsToday = rd.GetInt("NewReservationsToday");
+            kpis.ActiveReservations = rd.GetInt("ActiveReservations");
+            kpis.ActiveReservationsToday = rd.GetInt("ActiveReservationsToday");
+            kpis.TotalReservations = rd.GetInt("TotalReservations");
+            kpis.CancellationsToday = rd.GetInt("CancellationsToday");
+            kpis.OutstandingBalance = rd.GetDecimal("OutstandingBalance");
+            kpis.OutstandingBookingCount = rd.GetInt("OutstandingBookingCount");
+            kpis.OtherCurrencyBookingCount = rd.GetInt("OtherCurrencyBookingCount");
+            kpis.OtherCurrencyPaymentCount = rd.GetInt("OtherCurrencyPaymentCount");
+            kpis.TotalRevenue = rd.GetDecimal("TotalRevenue");
+            kpis.Revenue30Days = rd.GetDecimal("Revenue30Days");
+            kpis.ConfirmedCount = rd.GetInt("ConfirmedCount");
+            kpis.InHouseCount = rd.GetInt("InHouseCount");
+            kpis.ArrivalsToday = rd.GetInt("ArrivalsToday");
+            kpis.DeparturesToday = rd.GetInt("DeparturesToday");
+            kpis.Cancellations30Days = rd.GetInt("Cancellations30Days");
+            kpis.OccupancyToday = rd.GetDecimal("OccupancyToday");
 
             if (await rd.NextResultAsync())
             {

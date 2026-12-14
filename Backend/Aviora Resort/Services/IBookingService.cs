@@ -15,5 +15,6 @@ public interface IBookingService
     /* ---------- administrator ---------- */
     Task<ServiceResult<BookingSearchResultDto>> SearchAsync(BookingSearchDto filter);
     Task<ServiceResult<string>> SetStatusAsync(string referenceId, UpdateBookingStatusDto request, int adminUserId);
+    Task<ServiceResult<string>> RecordPaymentAsync(string referenceId, RecordBookingPaymentDto request, int adminUserId);
     Task<ServiceResult<DashboardKpisDto>> GetKpisAsync();
 }

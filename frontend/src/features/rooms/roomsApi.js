@@ -42,6 +42,9 @@ export const roomsApi = createApi({
     "Booking",
     "Inventory",
     "Kpi",
+    "Dining",
+    "DiningVenue",
+    "Settlement",
   ],
   endpoints: (builder) => ({
     /* ================= public catalogue ================= */
@@ -356,7 +359,7 @@ export const roomsApi = createApi({
      */
     createBooking: builder.mutation({
       query: (payload) => ({ url: "/bookings", method: "POST", body: payload }),
-      invalidatesTags: ["Booking", "Villa", "Inventory"],
+      invalidatesTags: ["Booking", "Villa", "Inventory", "Kpi"],
     }),
 
     getMyBookings: builder.query({
@@ -377,7 +380,7 @@ export const roomsApi = createApi({
         method: "POST",
         body: { reason },
       }),
-      invalidatesTags: ["Booking", "Villa", "Inventory"],
+      invalidatesTags: ["Booking", "Villa", "Inventory", "Kpi"],
     }),
 
     /* ================= administrator: reservations ================= */
@@ -413,12 +416,51 @@ export const roomsApi = createApi({
       }),
       // Cancelling from the desk releases inventory, so the grid and the guest
       // catalogue both go stale.
-      invalidatesTags: ["Booking", "Kpi", "Villa", "Inventory"],
+      invalidatesTags: ["Booking", "Kpi", "Villa", "Inventory", "Settlement"],
+    }),
+
+    recordBookingPayment: builder.mutation({
+      query: ({ referenceId, receiptReference, expectedAmount, expectedCurrency }) => ({
+        url: `/admin/bookings/${encodeURIComponent(referenceId)}/payment/record`,
+        method: "POST",
+        body: { receiptReference, expectedAmount, expectedCurrency },
+      }),
+      invalidatesTags: (_result, error) => error ? [] : ["Booking", "Kpi", "Settlement"],
+    }),
+
+    getSettlementStates: builder.query({
+      async queryFn({ kind, references }, _api, _extra, baseQuery) {
+        const rows = [];
+        for (let i = 0; i < references.length; i += 500) {
+          const result = await baseQuery({ url: `/admin/settlements/${kind}/lookup`, method: "POST", body: { references: references.slice(i, i + 500) }, cache: "no-store" });
+          if (result.error) return { error: result.error };
+          if (!Array.isArray(result.data)) return { error: { status: "CUSTOM_ERROR", error: "Invalid payment response" } };
+          rows.push(...result.data);
+        }
+        return { data: rows };
+      },
+      providesTags: ["Settlement"],
+      keepUnusedDataFor: 0,
+    }),
+    applySettlement: builder.mutation({
+      query: ({ kind, referenceId, ...body }) => ({
+        url: `/admin/settlements/${kind}/${encodeURIComponent(referenceId)}/apply`, method: "POST", body,
+      }),
+      invalidatesTags: ["Booking", "Dining", "Kpi", "Settlement", "Villa", "Inventory"],
+    }),
+    sendSettlementInvoice: builder.mutation({
+      query: ({ kind, referenceId, resend = false }) => ({ url: `/admin/settlements/${kind}/${encodeURIComponent(referenceId)}/invoice/send`, method: "POST", params: resend ? { resend: true } : undefined }),
+      invalidatesTags: ["Settlement"],
+    }),
+    getSettlementInvoiceDocument: builder.query({
+      query: ({ kind, referenceId }) => ({ url: `/admin/settlements/${kind}/${encodeURIComponent(referenceId)}/invoice/document`, cache: "no-store" }),
+      keepUnusedDataFor: 0,
     }),
 
     getDashboardKpis: builder.query({
-      query: () => "/admin/bookings/dashboard/kpis",
+      query: () => ({ url: "/admin/bookings/dashboard/kpis", cache: "no-store" }),
       providesTags: ["Kpi"],
+      keepUnusedDataFor: 0,
     }),
 
     /* ================= availability ================= */
@@ -523,7 +565,7 @@ export const roomsApi = createApi({
         body: payload,
       }),
       // The booking consumes covers, so any availability check is now stale.
-      invalidatesTags: ["Dining"],
+      invalidatesTags: ["Dining", "Settlement", "Kpi"],
     }),
 
     getMyDiningReservations: builder.query({
@@ -536,7 +578,7 @@ export const roomsApi = createApi({
         url: `/dining/reservations/${referenceId}/cancel`,
         method: "POST",
       }),
-      invalidatesTags: ["Dining"],
+      invalidatesTags: ["Dining", "Settlement", "Kpi"],
     }),
 
     /* ================= administrator: dining ================= */
@@ -587,7 +629,7 @@ export const roomsApi = createApi({
         method: "PUT",
         body: { status },
       }),
-      invalidatesTags: ["Dining"],
+      invalidatesTags: ["Dining", "Settlement", "Kpi"],
     }),
     saveDiningMenu: builder.mutation({
       query: ({ slug, sections }) => ({
@@ -831,7 +873,12 @@ export const {
   useGetAdminBookingsQuery,
   useGetAdminBookingQuery,
   useSetBookingStatusMutation,
+  useRecordBookingPaymentMutation,
   useGetDashboardKpisQuery,
+  useGetSettlementStatesQuery,
+  useApplySettlementMutation,
+  useSendSettlementInvoiceMutation,
+  useLazyGetSettlementInvoiceDocumentQuery,
 
   useGetDiningVenuesQuery,
   useGetDiningVenueQuery,

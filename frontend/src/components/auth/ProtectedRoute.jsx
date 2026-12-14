@@ -29,6 +29,7 @@ export default function ProtectedRoute({ children, requiredRole = 'any' }) {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const currentUser = useSelector(selectCurrentUser);
   const location = useLocation();
+  const [mountedPath] = useState(() => location.pathname);
 
   const needsServerCheck = requiredRole === 'admin';
 
@@ -58,6 +59,12 @@ export default function ProtectedRoute({ children, requiredRole = 'any' }) {
     };
     // location.key is included so navigating back to /admin re-verifies
   }, [needsServerCheck, isAuthenticated, location.key]);
+
+  // If the router has already navigated away (e.g. during an AnimatePresence
+  // exit transition after signing out), do not hijack navigation with <Navigate>.
+  if (location.pathname !== mountedPath) {
+    return null;
+  }
 
   if (!isAuthenticated) {
     return (

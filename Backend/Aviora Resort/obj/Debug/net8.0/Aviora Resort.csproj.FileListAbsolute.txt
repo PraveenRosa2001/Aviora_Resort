@@ -299,16 +299,136 @@ D:\Aviora Resort Project\aviora-resort\Aviora Resort - Backend\Aviora Resort\obj
 D:\Aviora Resort Project\aviora-resort\Aviora Resort - Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.pdb
 D:\Aviora Resort Project\aviora-resort\Aviora Resort - Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.genruntimeconfig.cache
 D:\Aviora Resort Project\aviora-resort\Aviora Resort - Backend\Aviora Resort\obj\Debug\net8.0\ref\Aviora Resort.dll
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.csproj.AssemblyReference.cache
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.GeneratedMSBuildEditorConfig.editorconfig
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.AssemblyInfoInputs.cache
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.AssemblyInfo.cs
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.csproj.CoreCompileInputs.cache
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.MvcApplicationPartsAssemblyInfo.cs
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.MvcApplicationPartsAssemblyInfo.cache
-D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.sourcelink.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\appsettings.Development.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\appsettings.json
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\node\win32_x64\node.exe
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\node\LICENSE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\install_media_pack.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\install_webkit_wsl.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_beta_linux.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_beta_mac.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_beta_win.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_stable_linux.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_stable_mac.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_chrome_stable_win.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_beta_linux.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_beta_mac.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_beta_win.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_dev_linux.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_dev_mac.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_dev_win.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_stable_linux.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_stable_mac.sh
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\bin\reinstall_msedge_stable_win.ps1
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\browsers.json
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\cli.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\index.d.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\index.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\index.mjs
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\bootstrap.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\coreBundle.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\entry\cliDaemon.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\entry\dashboardApp.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\entry\mcp.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\entry\oopBrowserDownload.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\package.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\serverRegistry.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\serverRegistry.js.LICENSE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\server\chromium\appIcon.png
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\server\electron\loader.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\channelSessions.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\cli.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\help.json
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\minimist.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\output.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\program.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\registry.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\cli-client\session.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\dashboard\appIcon.png
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\element-attributes.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\playwright-tests.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\pr-attachments.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\request-mocking.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\running-code.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\session-management.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\storage-state.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\test-generation.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\tracing.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\references\video-recording.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-cli\SKILL.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\references\gallery-spec.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\references\migration.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\references\react.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\references\typing.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\references\vue.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\SKILL.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\templates\react\button.spec.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\templates\react\Button.story.tsx
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\templates\vue\button.spec.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-component-testing\templates\vue\Button.story.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\skills\playwright-trace\SKILL.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\utils\extension.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\tools\utils\socketConnection.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\utilsBundle.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\utilsBundle.js.LICENSE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\codeMirrorModule--QdMvsKi.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\codeMirrorModule-61rwMiq6.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\codicon-DCmgc-ay.ttf
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\firefox-1bWoP6pv.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\firefox-beta-k3eOH_eK.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\firefox-nightly-Cp5nfeDT.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\index-B8KkiPKy.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\index-BnQkOdFO.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\assets\safari-na3_-uQk.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\index.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\dashboard\playwright-logo.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\htmlReport\index.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\htmlReport\report.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\htmlReport\report.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\assets\codeMirrorModule--QdMvsKi.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\assets\codeMirrorModule-BID8R1rM.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\assets\codicon-DCmgc-ay.ttf
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\assets\index-BAj9KkzD.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\assets\index-BZpYJZ-P.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\index.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\recorder\playwright-logo.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\codeMirrorModule-CSkp-Nts.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\defaultSettingsView--egDycny.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\modulepreload-polyfill-Dezn_h7o.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\settingsView-B25beNj5.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\urlMatch-DpjG71V2.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\workbench-B9SN2Xrl.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\assets\xtermModule-De31YXYn.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\codeMirrorModule.-QdMvsKi.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\codicon.DCmgc-ay.ttf
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\index.B_TqY17P.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\index.e2SyvPxs.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\index.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\manifest.webmanifest
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\playwright-logo.svg
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\settingsView.-tCPC-qy.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\snapshot.B_TRmHQN.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\snapshot.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\sw.bundle.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\uiMode.CYhuZWit.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\uiMode.dvQd-psC.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\uiMode.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\uiModeTrace.D_UqoIMH.js
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\uiModeTrace.html
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\workbench.qi5fVBrO.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\vite\traceViewer\xtermModule.kHJ-D0s7.css
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\webp_codec.LICENSE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\webp_codec.wasm
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\lib\xdg-open
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\LICENSE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\NOTICE
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\package.json
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\README.md
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\ThirdPartyNotices.txt
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\types\protocol.d.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\types\structs.d.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\.playwright\package\types\types.d.ts
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\playwright.ps1
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Aviora Resort.staticwebassets.runtime.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Aviora Resort.staticwebassets.endpoints.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Aviora Resort.exe
@@ -351,6 +471,7 @@ D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Mi
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Microsoft.IdentityModel.Protocols.OpenIdConnect.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Microsoft.IdentityModel.Tokens.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Microsoft.OpenApi.dll
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Microsoft.Playwright.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Microsoft.SqlServer.Server.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\MimeKit.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\Mono.TextTemplating.dll
@@ -444,6 +565,14 @@ D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\ru
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Diagnostics.EventLog.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\runtimes\win\lib\net7.0\System.Management.dll
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.csproj.AssemblyReference.cache
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.GeneratedMSBuildEditorConfig.editorconfig
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.AssemblyInfoInputs.cache
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.AssemblyInfo.cs
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.csproj.CoreCompileInputs.cache
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.MvcApplicationPartsAssemblyInfo.cs
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.MvcApplicationPartsAssemblyInfo.cache
+D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\Aviora Resort.sourcelink.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\scopedcss\bundle\Aviora Resort.styles.css
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\staticwebassets.build.json
 D:\Aviora Resort Project\aviora-resort\Backend\Aviora Resort\obj\Debug\net8.0\staticwebassets.development.json

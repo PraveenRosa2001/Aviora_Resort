@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileText,
-  Lock,
   Loader2,
   AlertCircle,
 } from "lucide-react";
@@ -89,17 +88,9 @@ export default function BookingCheckoutModal() {
 
   const [promoText, setPromoText] = useState(promoCodeInput);
 
-  /* Card number, expiry and CVC live here and nowhere else. They are never
-     dispatched to Redux - a PAN in a store that Redux DevTools can read
-     would put this project in PCI-DSS scope - and only the last four digits
-     are sent with the reservation. */
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvc, setCardCvc] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
   const [formErrors, setFormErrors] = useState({});
 
-  if (!isOpen) return null;
 
   /* ------------------------------------------------------------------
      Villas, add-ons and the price all come from the API now.
@@ -112,8 +103,8 @@ export default function BookingCheckoutModal() {
      held in dbo.VillaInventory.
      ------------------------------------------------------------------ */
 
-  const { data: apiVillas = [] } = useGetVillasQuery({ checkIn, checkOut });
-  const { data: apiAddons = [] } = useGetAddonsQuery();
+  const { data: apiVillas = [] } = useGetVillasQuery({ checkIn, checkOut }, { skip: !isOpen });
+  const { data: apiAddons = [] } = useGetAddonsQuery(undefined, { skip: !isOpen });
 
   const [getQuote, { isLoading: pricing }] = useGetBookingQuoteMutation();
   const [createBooking, { isLoading: creating }] = useCreateBookingMutation();
@@ -217,9 +208,9 @@ export default function BookingCheckoutModal() {
      No total is sent. CreateBookingRequestDto has no money fields at all -
      usp_Booking_Create re-prices the stay from the dates, villa, plan,
      add-ons and promo code, so an edited figure in the browser changes
-     nothing. The card number never leaves this component: only the holder
-     name and the last four digits are transmitted. */
+     nothing. No card data is collected because online processing is unavailable. */
   const handleFinalSubmit = async () => {
+    if (isProcessing || creating || pricing || !canProceed || quote?.requiresPrepayment) return;
     setSubmitError("");
     setIsProcessing(true);
 
@@ -244,14 +235,6 @@ export default function BookingCheckoutModal() {
         arrivalTime: guestInfo.flightTime,
 
         paymentMethod: paymentInfo.paymentMethod,
-        cardHolderName:
-          paymentInfo.paymentMethod === "card"
-            ? paymentInfo.cardHolder || undefined
-            : undefined,
-        cardLast4:
-          paymentInfo.paymentMethod === "card"
-            ? cardNumber.replace(/\D/g, "").slice(-4)
-            : undefined,
       }).unwrap();
 
       dispatch(completeBooking(result.booking));
@@ -287,6 +270,8 @@ export default function BookingCheckoutModal() {
   const inputClass =
     "w-full px-3 py-2 bg-white text-deep-wood font-semibold border-2 border-primary/40 text-xs rounded-xs focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none placeholder:text-deep-wood/40 transition-colors";
   const labelClass = "text-xs font-bold text-deep-wood block mb-1";
+
+  if (!isOpen) return null;
 
   return (
     <AnimatePresence>
@@ -1038,7 +1023,7 @@ export default function BookingCheckoutModal() {
                             Credit / Debit Card
                           </span>
                           <span className="text-[10px] text-deep-wood/70 font-medium">
-                            Instant Secure Pay
+                            Card payment arranged with reception
                           </span>
                         </div>
                       </div>
@@ -1068,77 +1053,14 @@ export default function BookingCheckoutModal() {
                             Pay at Resort
                           </span>
                           <span className="text-[10px] text-deep-wood/70 font-medium">
-                            Guarantee with Card
+                            Settle at reception
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* Card Form */}
-                    <div className="space-y-4 pt-2 border-t border-primary/20">
-                      <div>
-                        <label className={labelClass}>Cardholder Name</label>
-                        <input
-                          type="text"
-                          value={paymentInfo.cardHolder}
-                          onChange={(e) =>
-                            dispatch(
-                              setPaymentInfoField({
-                                field: "cardHolder",
-                                value: e.target.value,
-                              }),
-                            )
-                          }
-                          placeholder={`${guestInfo.firstName} ${guestInfo.lastName}`}
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div>
-                        <label className={labelClass}>Card Number</label>
-                        <input
-                          type="text"
-                          maxLength={19}
-                          value={cardNumber}
-                          onChange={(e) => setCardNumber(e.target.value)}
-                          placeholder="4532 •••• •••• 8921"
-                          className={inputClass}
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-4">
-                        <div>
-                          <label className={labelClass}>Expiry Date</label>
-                          <input
-                            type="text"
-                            placeholder="MM/YY"
-                            value={cardExpiry}
-                            onChange={(e) => setCardExpiry(e.target.value)}
-                            className={inputClass}
-                          />
-                        </div>
-                        <div>
-                          <label className={labelClass}>CVC Code</label>
-                          <input
-                            type="password"
-                            maxLength={4}
-                            placeholder="123"
-                            value={cardCvc}
-                            onChange={(e) => setCardCvc(e.target.value)}
-                            className={inputClass}
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="mt-6 flex items-center justify-between text-xs text-deep-wood/80 font-medium bg-white p-3 rounded-xs border-2 border-primary/30">
-                      <div className="flex items-center gap-2">
-                        <Lock size={14} className="text-lush-canopy" />
-                        <span>Encrypted 256-bit SSL Transaction</span>
-                      </div>
-                      <div className="flex gap-1 font-bold text-deep-wood">
-                        <span>VISA</span> • <span>MC</span> • <span>AMEX</span>
-                      </div>
+                    <div className="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900">
+                      Online card processing is not available. No payment is collected on this page. Your selected payment method will be recorded as pending until reception confirms receipt.
                     </div>
                   </div>
 
@@ -1243,6 +1165,9 @@ export default function BookingCheckoutModal() {
                     </div>
 
                     <div className="mt-6 space-y-3">
+                      {quote?.requiresPrepayment && (
+                        <p role="alert" className="rounded-lg bg-amber-50 p-3 text-xs text-amber-900">This rate requires online prepayment, which is unavailable. Choose a flexible rate or contact the resort.</p>
+                      )}
                       {submitError && (
                         <div className="p-3 rounded-xs bg-red-50 border border-red-200 text-red-800 text-xs font-bold flex items-start gap-2">
                           <AlertCircle size={14} className="shrink-0 mt-0.5" />
@@ -1255,7 +1180,7 @@ export default function BookingCheckoutModal() {
                           guest reaches step 3 and only finds out at submit. */}
                       <button
                         disabled={
-                          isProcessing || creating || pricing || !canProceed
+                          isProcessing || creating || pricing || !canProceed || quote?.requiresPrepayment
                         }
                         onClick={handleFinalSubmit}
                         className="w-full py-3.5 bg-primary text-white text-xs font-bold uppercase tracking-wider hover:bg-primary-container transition-colors duration-300 rounded-xs flex items-center justify-center gap-2 shadow-md disabled:opacity-50 disabled:cursor-not-allowed"
@@ -1323,7 +1248,7 @@ export default function BookingCheckoutModal() {
                       </span>
                     </div>
                     <span className="px-3 py-1 bg-lush-canopy/15 text-lush-canopy text-xs font-bold rounded-xs">
-                      ✓ Guaranteed
+                      Payment pending
                     </span>
                   </div>
 
@@ -1392,7 +1317,7 @@ export default function BookingCheckoutModal() {
                   <div className="pt-4 border-t border-primary/20 flex items-center justify-between bg-surface-container-low/50 p-4 rounded-lg">
                     <div>
                       <span className="text-[10px] text-deep-wood/70 block font-semibold">
-                        Total Amount Charged / Guaranteed:
+                        Total Reservation Amount Due:
                       </span>
                       <span
                         className="text-2xl font-bold text-primary"
@@ -1402,7 +1327,7 @@ export default function BookingCheckoutModal() {
                       </span>
                     </div>
                     <span className="text-xs text-deep-wood font-medium">
-                      Confirmation email sent to{" "}
+                      Reservation contact:{" "}
                       <strong>
                         {activeBooking.guest?.email ||
                           activeBooking.guestInfo?.email}

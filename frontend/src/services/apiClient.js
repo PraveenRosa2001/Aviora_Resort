@@ -40,10 +40,12 @@ apiClient.interceptors.response.use(
     const status = error.response?.status;
     const url = error.config?.url ?? '';
 
-    // A 401 from login or register means wrong credentials, not an expired
-    // session. Only sign the user out for 401s on other endpoints.
+    // A 401 from login, register, or logout is not an unexpected session expiry
+    // requiring a forced redirect to /login.
     const isCredentialCheck =
-      url.includes('/auth/login') || url.includes('/auth/register');
+      url.includes('/auth/login') ||
+      url.includes('/auth/register') ||
+      url.includes('/auth/logout');
 
     if (status === 401 && !isCredentialCheck) {
       try {
