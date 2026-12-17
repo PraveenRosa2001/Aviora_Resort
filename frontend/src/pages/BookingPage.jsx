@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -20,6 +20,8 @@ import {
   UtensilsCrossed,
   Loader2,
   Waves,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import {
   selectCheckIn,
@@ -78,6 +80,102 @@ import { useToast } from "../components/common/Toast";
 import PageSketchBackground from "../components/common/PageSketchBackground";
 import { mediaUrl } from "../config/mediaUrl";
 import { VILLAS_DATA } from "../features/booking/villasData";
+
+const BOOKINGS_PER_PAGE = 10;
+
+const buildPageList = (current, total) => {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) pages.push("...");
+  for (let p = start; p <= end; p++) pages.push(p);
+  if (end < total - 1) pages.push("...");
+  pages.push(total);
+  return pages;
+};
+
+function PaginationFooter({
+  currentPage,
+  totalItems,
+  pageSize = BOOKINGS_PER_PAGE,
+  itemLabel,
+  onPageChange,
+}) {
+  if (totalItems === 0) return null;
+
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const startItem = (currentPage - 1) * pageSize + 1;
+  const endItem = Math.min(currentPage * pageSize, totalItems);
+  const pageList = buildPageList(currentPage, totalPages);
+
+  return (
+    <div className="mt-8 pt-4 border-t border-primary/15 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <span className="text-xs font-medium text-deep-wood/65">
+        Showing{" "}
+        <strong className="text-deep-wood">
+          {startItem}–{endItem}
+        </strong>{" "}
+        of <strong className="text-deep-wood">{totalItems}</strong>{" "}
+        {itemLabel}
+      </span>
+
+      <div
+        className="flex items-center justify-end gap-1.5"
+        role="navigation"
+        aria-label={`${itemLabel} pages`}
+      >
+        <button
+          type="button"
+          onClick={() => onPageChange(Math.max(1, currentPage - 1))}
+          disabled={currentPage <= 1}
+          aria-label="Previous sheet"
+          className="w-8 h-8 rounded-lg border border-outline-variant/40 bg-white text-deep-wood/75 hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          <ChevronLeft size={15} />
+        </button>
+
+        {pageList.map((entry, idx) =>
+          entry === "..." ? (
+            <span
+              key={`ellipsis-${idx}`}
+              className="px-1.5 text-xs text-deep-wood/50 select-none"
+            >
+              ...
+            </span>
+          ) : (
+            <button
+              key={entry}
+              type="button"
+              onClick={() => onPageChange(entry)}
+              aria-current={currentPage === entry ? "page" : undefined}
+              className={[
+                "min-w-[32px] h-8 px-2.5 rounded-lg border text-xs font-bold transition-all cursor-pointer tabular-nums",
+                currentPage === entry
+                  ? "bg-primary text-white border-primary shadow-xs"
+                  : "bg-white text-deep-wood/75 border-outline-variant/40 hover:border-primary/50 hover:text-primary",
+              ].join(" ")}
+            >
+              {entry}
+            </button>
+          ),
+        )}
+
+        <button
+          type="button"
+          onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
+          disabled={currentPage >= totalPages}
+          aria-label="Next sheet"
+          className="w-8 h-8 rounded-lg border border-outline-variant/40 bg-white text-deep-wood/75 hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+        >
+          <ChevronRight size={15} />
+        </button>
+      </div>
+    </div>
+  );
+}
 
 function FadeSection({ children, className = "", delay = 0 }) {
   return (
@@ -204,6 +302,46 @@ export default function BookingPage() {
   const [promoText, setPromoText] = useState(promoCodeInput);
   const [isProcessing, setIsProcessing] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const [bookingsPage, setBookingsPage] = useState(1);
+  const [diningPage, setDiningPage] = useState(1);
+  const bookingsSectionRef = useRef(null);
+  const diningSectionRef = useRef(null);
+
+  const bookingsTotalPages = Math.max(
+    1,
+    Math.ceil(myBookings.length / BOOKINGS_PER_PAGE),
+  );
+  const safeBookingsPage = Math.min(bookingsPage, bookingsTotalPages);
+  const paginatedBookings = myBookings.slice(
+    (safeBookingsPage - 1) * BOOKINGS_PER_PAGE,
+    safeBookingsPage * BOOKINGS_PER_PAGE,
+  );
+
+  const diningTotalPages = Math.max(
+    1,
+    Math.ceil(myTables.length / BOOKINGS_PER_PAGE),
+  );
+  const safeDiningPage = Math.min(diningPage, diningTotalPages);
+  const paginatedTables = myTables.slice(
+    (safeDiningPage - 1) * BOOKINGS_PER_PAGE,
+    safeDiningPage * BOOKINGS_PER_PAGE,
+  );
+
+  const handleBookingsPageChange = (page) => {
+    setBookingsPage(page);
+    bookingsSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
+
+  const handleDiningPageChange = (page) => {
+    setDiningPage(page);
+    diningSectionRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   // Sync tab, step, & villa from URL query
   useEffect(() => {
@@ -1852,7 +1990,10 @@ export default function BookingPage() {
         {/* TAB 2: MY BOOKINGS SCREEN */}
         {/* ========================================================================= */}
         {activeTab === "my-bookings" && (
-          <div className="bg-surface-container-low/50 rounded-2xl shadow-xl border-2 border-primary p-6 md:p-8">
+          <div
+            ref={bookingsSectionRef}
+            className="scroll-mt-28 bg-surface-container-low/50 rounded-2xl shadow-xl border-2 border-primary p-6 md:p-8"
+          >
             <h3
               className="text-2xl font-bold text-deep-wood italic mb-6 border-b-2 border-primary/20 pb-4"
               style={{ fontFamily: "var(--font-heading)" }}
@@ -1881,8 +2022,9 @@ export default function BookingPage() {
                 </button>
               </div>
             ) : (
-              <div className="space-y-6">
-                {myBookings.map((b) => (
+              <>
+                <div className="space-y-6">
+                  {paginatedBookings.map((b) => (
                   <div
                     key={b.referenceId}
                     className="p-6 bg-surface-container-low/50 border-2 border-primary/30 rounded-xl shadow-xs flex flex-col md:flex-row gap-6 justify-between items-start"
@@ -1978,7 +2120,16 @@ export default function BookingPage() {
                     </div>
                   </div>
                 ))}
-              </div>
+                </div>
+
+                <PaginationFooter
+                  currentPage={safeBookingsPage}
+                  totalItems={myBookings.length}
+                  pageSize={BOOKINGS_PER_PAGE}
+                  itemLabel="reservations"
+                  onPageChange={handleBookingsPageChange}
+                />
+              </>
             )}
           </div>
         )}
@@ -1990,7 +2141,10 @@ export default function BookingPage() {
         {/* nothing called it, so a table could be booked and never seen again.       */}
         {/* ========================================================================= */}
         {activeTab === "my-dining" && (
-          <div className="bg-surface-container-low/50 rounded-2xl shadow-xl border-2 border-primary p-6 md:p-8">
+          <div
+            ref={diningSectionRef}
+            className="scroll-mt-28 bg-surface-container-low/50 rounded-2xl shadow-xl border-2 border-primary p-6 md:p-8"
+          >
             <h3
               className="text-2xl font-bold text-deep-wood italic mb-6 border-b-2 border-primary/20 pb-4"
               style={{ fontFamily: "var(--font-heading)" }}
@@ -2019,8 +2173,9 @@ export default function BookingPage() {
                 </button>
               </div>
             ) : (
-              <div className="space-y-6">
-                {myTables.map((t) => (
+              <>
+                <div className="space-y-6">
+                  {paginatedTables.map((t) => (
                   <div
                     key={t.referenceId}
                     className={[
@@ -2132,7 +2287,16 @@ export default function BookingPage() {
                     </div>
                   </div>
                 ))}
-              </div>
+                </div>
+
+                <PaginationFooter
+                  currentPage={safeDiningPage}
+                  totalItems={myTables.length}
+                  pageSize={BOOKINGS_PER_PAGE}
+                  itemLabel="dining reservations"
+                  onPageChange={handleDiningPageChange}
+                />
+              </>
             )}
           </div>
         )}

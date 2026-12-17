@@ -186,9 +186,12 @@ export default function AdminDiningTab({ settlementOperations }) {
   const [section, setSection] = useState("covers"); // 'covers' | 'venues'
   const [toast, setToast] = useState("");
 
+  const toastTimer = useRef(null);
+  useEffect(() => () => window.clearTimeout(toastTimer.current), []);
   const showToast = (message) => {
+    window.clearTimeout(toastTimer.current);
     setToast(message);
-    setTimeout(() => setToast(""), 4000);
+    toastTimer.current = window.setTimeout(() => setToast(""), 5500);
   };
 
   /* ---------------- covers ---------------- */
@@ -1482,7 +1485,7 @@ export default function AdminDiningTab({ settlementOperations }) {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 16 }}
-              className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-6 py-3.5 rounded-2xl bg-deep-wood text-sand text-xs font-bold shadow-2xl max-w-md text-center border border-primary/30"
+              role="status" aria-live="polite" className="w-[calc(100%-2rem)] break-words fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-6 py-3.5 rounded-2xl bg-deep-wood text-sand text-xs font-bold shadow-2xl max-w-md text-center border border-primary/30"
             >
               {toast}
             </motion.div>
@@ -1493,11 +1496,11 @@ export default function AdminDiningTab({ settlementOperations }) {
   }
 
   return (
-    <div className="p-3 sm:p-6">
+    <div className="w-full min-w-0 p-3 sm:p-6">
       {settlementTarget && <SettlementDialog kind="dining" target={settlementTarget} onClose={() => setSettlementTarget(null)} operations={settlementOperations} />}
       {/* Section switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-1.5 p-1 bg-surface-container-high rounded-xl border border-primary/20">
+        <div className="flex w-full min-w-0 flex-wrap items-center gap-1.5 p-1 sm:w-auto bg-surface-container-high rounded-xl border border-primary/20">
           {[
             {
               id: "covers",
@@ -1520,7 +1523,7 @@ export default function AdminDiningTab({ settlementOperations }) {
                 type="button"
                 onClick={() => setSection(tab.id)}
                 className={[
-                  "px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all flex items-center gap-2 cursor-pointer",
+                  "inline-flex flex-auto items-center justify-center gap-1.5 min-h-[44px] rounded-lg px-2 py-2 text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer sm:min-h-0 sm:gap-2 sm:px-4 sm:text-xs",
                   section === tab.id
                     ? "bg-primary text-white shadow-xs"
                     : "text-deep-wood/70 hover:text-deep-wood hover:bg-primary/10",
@@ -1549,41 +1552,41 @@ export default function AdminDiningTab({ settlementOperations }) {
       {/* ---------------- covers ---------------- */}
       {section === "covers" && (
         <>
-          <div className="mb-4 flex flex-wrap items-end gap-3">
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
+          <div className="mb-4 grid min-w-0 grid-cols-1 items-end gap-3 min-[420px]:grid-cols-2 md:flex md:flex-wrap">
+            <div className="min-w-0 md:w-[158px]">
+              <label htmlFor="dining-from" className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
                 From
               </label>
 
-              <input
+              <input id="dining-from"
                 type="date"
-                className={inputClass}
+                className={`${inputClass} min-w-0 max-w-full min-h-[44px] sm:min-h-0`}
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
               />
             </div>
 
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
+            <div className="min-w-0 md:w-[158px]">
+              <label htmlFor="dining-to" className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
                 To
               </label>
 
-              <input
+              <input id="dining-to"
                 type="date"
-                className={inputClass}
+                className={`${inputClass} min-w-0 max-w-full min-h-[44px] sm:min-h-0`}
                 min={from}
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
               />
             </div>
 
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
+            <div className="col-span-full min-w-0 md:w-[152px]">
+              <label htmlFor="dining-status" className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
                 Status
               </label>
 
-              <select
-                className={`${inputClass} cursor-pointer`}
+              <select id="dining-status"
+                className={`${inputClass} min-h-[44px] sm:min-h-0 cursor-pointer`}
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
               >
@@ -1597,8 +1600,8 @@ export default function AdminDiningTab({ settlementOperations }) {
               </select>
             </div>
 
-            <div className="flex-1 min-w-[200px]">
-              <label className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
+            <div className="col-span-full min-w-0 md:min-w-[200px] md:flex-1">
+              <label htmlFor="dining-search" className="block text-[10px] font-bold uppercase tracking-wider text-deep-wood/70 mb-1">
                 Search
               </label>
 
@@ -1608,8 +1611,8 @@ export default function AdminDiningTab({ settlementOperations }) {
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-deep-wood/40"
                 />
 
-                <input
-                  className={`${inputClass} pl-9`}
+                <input id="dining-search"
+                  className={`${inputClass} min-h-[44px] sm:min-h-0 pl-9`}
                   placeholder="Reference, name or email"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -1625,7 +1628,7 @@ export default function AdminDiningTab({ settlementOperations }) {
                 setStatusFilter("all");
                 setSearch("");
               }}
-              className="px-4 py-2.5 rounded-xl bg-white border border-outline-variant/40 text-deep-wood text-[11px] font-bold uppercase tracking-wider hover:bg-surface-container-high cursor-pointer"
+              className="col-span-full min-h-[44px] sm:min-h-0 px-4 py-2.5 rounded-xl bg-white border border-outline-variant/40 text-deep-wood text-[11px] font-bold uppercase tracking-wider hover:bg-surface-container-high cursor-pointer"
             >
               Today
             </button>
@@ -1721,152 +1724,182 @@ export default function AdminDiningTab({ settlementOperations }) {
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-2xl border border-outline-variant/30 bg-surface">
+            <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-outline-variant/30 bg-white">
+              {settlements.isError && (
+                <div role="alert" className="flex flex-wrap items-center justify-between gap-2 bg-amber-50 p-3 text-xs text-amber-900">
+                  Payment details are unavailable. Verify the status before taking payment.
+                  <button type="button" className="font-bold underline" onClick={settlements.refetch}>Retry</button>
+                </div>
+              )}
               {coversFetching && (
                 <div className="px-4 py-1.5 bg-primary/5 text-[10px] font-bold uppercase tracking-wider text-primary flex items-center gap-1.5">
                   <Loader2 size={11} className="animate-spin" /> Refreshing
                 </div>
               )}
 
-              <table className="w-full text-left text-xs">
-                <thead className="bg-surface-container-high text-deep-wood/70 uppercase tracking-wider text-[10px] font-bold">
-                  <tr>
-                    <th className="px-4 py-3">Reference</th>
-                    <th className="px-4 py-3">Guest</th>
-                    <th className="px-4 py-3">Venue</th>
-                    <th className="px-4 py-3">Sitting</th>
-                    <th className="px-4 py-3">Party</th>
-                    <th className="px-4 py-3">Amount & Payment</th>
-                    <th className="px-4 py-3">Status</th>
-                    <th className="px-4 py-3 text-right">Actions</th>
-                  </tr>
-                </thead>
+              {/* As in Reservations, only the table scrolls when the columns need more room. */}
+              <div
+                role="region"
+                aria-label="Dining covers"
+                tabIndex={0}
+                className="w-full max-w-full overflow-x-auto overscroll-x-contain focus-visible:outline-offset-[-2px]"
+              >
+                <table
+                  aria-label="Dining reservations and invoices"
+                  className="w-full table-auto border-collapse text-left text-sm"
+                >
+                  <thead>
+                    <tr className="border-b border-outline-variant/55 bg-surface-container-low text-[11px] font-bold uppercase tracking-wider text-deep-wood/70 2xl:text-[12px]">
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Reference</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Guest</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Venue</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Sitting</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 text-center 2xl:px-3.5">Party</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Amount &amp; Payment</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 2xl:px-3.5">Status</th>
+                      <th scope="col" className="whitespace-nowrap px-2.5 py-3.5 text-right 2xl:px-3.5">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-outline-variant/55 text-deep-wood">
+                    {reservations.map((r) => {
+                      const nextStatuses = STATUS_FLOW[r.status] ?? [];
+                      const pending = settlementOperations.isPending("dining", r.referenceId);
+                      const disabled = statusSaving || !!settlementTarget || pending;
+                      const payment = settlements.byReference[r.referenceId];
 
-                <tbody className="divide-y divide-outline-variant/20">
-                  {reservations.map((r) => (
-                    <tr
-                      key={r.referenceId}
-                      className={r.status === "Cancelled" ? "opacity-55" : ""}
-                    >
-                      <td className="px-4 py-3 align-top">
-                        <span className="font-mono font-bold text-primary block">
-                          {r.referenceId}
-                        </span>
-
-                        {r.stayReference && (
-                          <span className="text-[10px] text-deep-wood/50 font-mono">
-                            stay {r.stayReference}
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="px-4 py-3 align-top">
-                        <span className="font-bold text-deep-wood block">
-                          {r.guestName}
-                        </span>
-
-                        <span className="text-[10px] text-deep-wood/60 flex items-center gap-1">
-                          <Mail size={9} /> {r.email}
-                        </span>
-
-                        {r.phone && (
-                          <span className="text-[10px] text-deep-wood/60 flex items-center gap-1">
-                            <Phone size={9} /> {r.phone}
-                          </span>
-                        )}
-
-                        {r.dietaryNotes && (
-                          <span className="mt-1 inline-flex items-start gap-1 px-2 py-1 rounded-md bg-amber-50 border border-amber-200 text-[10px] font-bold text-amber-900 max-w-[220px]">
-                            <Leaf size={10} className="shrink-0 mt-0.5" />
-                            {r.dietaryNotes}
-                          </span>
-                        )}
-
-                        {r.occasion && (
-                          <span className="mt-1 block text-[10px] font-semibold text-secondary">
-                            {r.occasion}
-                          </span>
-                        )}
-                      </td>
-
-                      <td className="px-4 py-3 align-top">
-                        <span className="font-semibold text-deep-wood block">
-                          {r.venueName}
-                        </span>
-
-                        <span className="text-[10px] text-deep-wood/55 capitalize">
-                          {r.venueType}
-                        </span>
-                      </td>
-
-                      <td className="px-4 py-3 align-top text-deep-wood/80">
-                        <span className="flex items-center gap-1">
-                          <CalendarDays size={11} /> {r.date}
-                        </span>
-
-                        <span className="flex items-center gap-1 font-bold text-deep-wood">
-                          <Clock size={11} /> {r.time}
-                        </span>
-                      </td>
-
-                      <td className="px-4 py-3 align-top">
-                        <span className="flex items-center gap-1 font-bold text-deep-wood">
-                          <Users size={11} /> {r.partySize}
-                        </span>
-                      </td>
-
-                      <td className="px-4 py-3 align-top">
-                        <SettlementPaymentCell kind="dining" reservation={r} state={settlements.byReference[r.referenceId]} unavailable={settlements.isError} disabled={statusSaving || !!settlementTarget || settlementOperations.isPending("dining", r.referenceId)} onOpen={openSettlement} />
-                      </td>
-                      <td className="px-4 py-3 align-top">
-                        <span
+                      return (
+                        <tr
+                          key={r.referenceId}
                           className={[
-                            "px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wider border",
-                            STATUS_STYLES[r.status] ??
-                              "bg-surface-container-high text-deep-wood/70 border-outline-variant/40",
+                            "bg-gray-100 transition-colors hover:bg-gray-200/70 focus-within:bg-primary/5",
+                            r.status === "Cancelled" ? "opacity-60" : "",
                           ].join(" ")}
                         >
-                          {r.status}
-                        </span>
-                      </td>
+                          <th scope="row" className="whitespace-nowrap px-2.5 py-4 text-left font-normal 2xl:px-3.5">
+                            <span className="inline-flex items-center rounded-md bg-primary/10 px-2.5 py-1 font-mono text-[12px] font-bold text-primary">
+                              {r.referenceId}
+                            </span>
+                            {r.stayReference && (
+                              <span className="mt-1 block font-mono text-[10px] text-deep-wood/60">
+                                Stay {r.stayReference}
+                              </span>
+                            )}
+                          </th>
 
-                      <td className="px-4 py-3 align-top">
-                        <div className="flex flex-wrap items-center justify-end gap-1.5">
-                          {(STATUS_FLOW[r.status] ?? []).map((next) => (
-                            <button
-                              key={next}
-                              type="button"
-                              onClick={() => handleStatus(r, next)}
-                              disabled={statusSaving || !!settlementTarget || settlementOperations.isPending("dining", r.referenceId)}
+                          <td className="min-w-[210px] px-2.5 py-4 2xl:px-3.5">
+                            <div className="max-w-[250px] [overflow-wrap:anywhere]">
+                              <div className="font-bold">{r.guestName}</div>
+                              <div className="mt-0.5 flex items-start gap-1.5 text-[12px] text-deep-wood/60">
+                                <Mail size={12} className="mt-0.5 shrink-0" aria-hidden="true" />
+                                <span className="min-w-0">{r.email}</span>
+                              </div>
+                              {r.phone && (
+                                <div className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[12px] text-deep-wood/60">
+                                  <Phone size={12} className="shrink-0" aria-hidden="true" />
+                                  {r.phone}
+                                </div>
+                              )}
+                              {r.dietaryNotes && (
+                                <span className="mt-1 inline-flex max-w-full items-start gap-1 rounded-md border border-amber-200 bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-900">
+                                  <Leaf size={11} className="mt-0.5 shrink-0" aria-hidden="true" />
+                                  <span className="min-w-0">{r.dietaryNotes}</span>
+                                </span>
+                              )}
+                              {r.occasion && (
+                                <div className="mt-1 text-[11px] font-semibold text-secondary">{r.occasion}</div>
+                              )}
+                            </div>
+                          </td>
+
+                          <td className="min-w-[148px] px-2.5 py-4 2xl:px-3.5">
+                            <div className="max-w-[190px] [overflow-wrap:anywhere]">
+                              <div className="font-semibold">{r.venueName}</div>
+                              <div className="mt-0.5 text-[11px] capitalize text-deep-wood/60">{r.venueType}</div>
+                            </div>
+                          </td>
+
+                          <td className="whitespace-nowrap px-2.5 py-4 2xl:px-3.5">
+                            <div className="flex items-center gap-1.5 font-mono text-[12px] font-medium">
+                              <CalendarDays size={13} className="shrink-0" aria-hidden="true" />
+                              <time dateTime={r.date}>{r.date}</time>
+                            </div>
+                            <div className="mt-1 flex items-center gap-1.5 text-[12px] font-semibold tabular-nums text-deep-wood/75">
+                              <Clock size={13} className="shrink-0" aria-hidden="true" />
+                              <time dateTime={r.time}>{r.time}</time>
+                            </div>
+                          </td>
+
+                          <td className="whitespace-nowrap px-2.5 py-4 text-center 2xl:px-3.5">
+                            <span className="inline-flex items-center gap-1.5 font-semibold tabular-nums">
+                              <Users size={14} className="shrink-0" aria-hidden="true" />
+                              {r.partySize}
+                            </span>
+                          </td>
+
+                          <td className="min-w-[178px] px-2.5 py-4 2xl:px-3.5">
+                            <div className="max-w-[195px] [&>div]:mt-0 [&_button]:whitespace-nowrap [&_button]:min-h-[44px] sm:[&_button]:min-h-0">
+                              <SettlementPaymentCell
+                                kind="dining"
+                                reservation={r}
+                                state={payment}
+                                unavailable={settlements.isError}
+                                disabled={disabled}
+                                onOpen={openSettlement}
+                              />
+                            </div>
+                          </td>
+
+                          <td className="whitespace-nowrap px-2.5 py-4 2xl:px-3.5">
+                            <span
                               className={[
-                                "px-2.5 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-40",
-                                next === "Cancelled" || next === "No-Show"
-                                  ? "bg-red-50 text-red-700 hover:bg-red-100 border border-red-200"
-                                  : "bg-emerald-600 text-white hover:bg-emerald-700",
+                                "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider",
+                                STATUS_STYLES[r.status] ??
+                                  "bg-surface-container-high text-deep-wood/70 border-outline-variant/40",
                               ].join(" ")}
                             >
-                              {next === "Seated" ? "Seat Guests" : next === "Completed" ? "Complete Dining" : next}
-                            </button>
-                          ))}
-
-                          {(STATUS_FLOW[r.status] ?? []).length === 0 && (
-                            <span className="text-[10px] text-deep-wood/40 font-semibold">
-                              Closed
+                              <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-current" />
+                              {r.status}
                             </span>
-                          )}
+                            {nextStatuses.length === 0 && (
+                              <span className="mt-1 block text-[10px] font-semibold text-deep-wood/55">Closed</span>
+                            )}
+                          </td>
 
-                          {/* Voucher, plus the pass copy. A table takes no
-                              money at booking, so the second document is a
-                              service docket - covers, timing and allergies -
-                              rather than an invoice with no amount on it. */}
-                          <TableDocuments table={r} isAdmin compact />
-                          <SettlementInvoiceActions kind="dining" reservation={r} state={settlements.isError ? null : settlements.byReference[r.referenceId]} settlementPending={settlementOperations.isPending("dining", r.referenceId)} onNotice={showToast} />
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                          <td className="w-[310px] min-w-[204px] px-2.5 py-4 text-right 2xl:px-3.5">
+                            {/* Let invoice and status controls wrap as complete buttons. */}
+                            <div className="inline-flex w-full max-w-[284px] flex-wrap items-center justify-end gap-1.5 [&_.dining-invoice-actions]:contents [&_button]:inline-flex [&_button]:min-h-[44px] [&_button]:items-center [&_button]:justify-center [&_button]:gap-1.5 [&_button]:whitespace-nowrap [&_button:disabled]:cursor-not-allowed sm:[&_button]:min-h-0">
+                              {nextStatuses.map((next) => (
+                                <button
+                                  key={next}
+                                  type="button"
+                                  onClick={() => handleStatus(r, next)}
+                                  disabled={disabled}
+                                  className={[
+                                    "rounded-lg px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider transition-colors cursor-pointer disabled:opacity-40",
+                                    next === "Cancelled" || next === "No-Show"
+                                      ? "border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"
+                                      : "bg-emerald-600 text-white hover:bg-emerald-700",
+                                  ].join(" ")}
+                                >
+                                  {next === "Seated" ? "Seat Guests" : next === "Completed" ? "Complete Dining" : next}
+                                </button>
+                              ))}
+                              <SettlementInvoiceActions
+                                kind="dining"
+                                reservation={r}
+                                state={settlements.isError ? null : payment}
+                                settlementPending={pending}
+                                onNotice={showToast}
+                                unpaidVoucher={<TableDocuments table={r} isAdmin compact />}
+                              />
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </>
@@ -1990,7 +2023,7 @@ export default function AdminDiningTab({ settlementOperations }) {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-6 py-3.5 rounded-2xl bg-deep-wood text-sand text-xs font-bold shadow-2xl max-w-md text-center border border-primary/30"
+            role="status" aria-live="polite" className="w-[calc(100%-2rem)] break-words fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] px-6 py-3.5 rounded-2xl bg-deep-wood text-sand text-xs font-bold shadow-2xl max-w-md text-center border border-primary/30"
           >
             {toast}
           </motion.div>

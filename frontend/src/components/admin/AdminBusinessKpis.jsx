@@ -187,12 +187,12 @@ export default function AdminBusinessKpis() {
           </MetricCard>
         ))}
       </div>
-      <div className="mt-3 rounded-xl border border-outline-variant/30 bg-white/70 p-3 text-xs leading-relaxed text-deep-wood/70">
+      {/* <div className="mt-3 rounded-xl border border-outline-variant/30 bg-white/70 p-3 text-xs leading-relaxed text-deep-wood/70">
         <p><strong className="text-deep-wood">Payment basis:</strong> Income includes full payments recorded with a receipt reference, not online bank settlement. Card selection alone is not payment. Legacy paid records without a receipt reference require reconciliation. Today refers to the date the receipt was recorded. Cancellation does not process a refund. Dining receipts and finalized unpaid dining bills are included in income and outstanding balance. Gross booking value and reservation counts remain accommodation-only.</p>
         {k && (k.otherCurrencyBookingCount > 0 || k.otherCurrencyPaymentCount > 0) && (
           <p className="mt-2 font-semibold text-amber-900">Non-LKR records are excluded from monetary totals. No currency conversion is applied.</p>
         )}
-      </div>
+      </div> */}
     </section>
   );
 }
