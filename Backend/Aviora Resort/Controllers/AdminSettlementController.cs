@@ -1,7 +1,5 @@
 ﻿//using System.ComponentModel.DataAnnotations;
 //using System.Data;
-//using System.Globalization;
-//using System.Net;
 //using System.Net.Mail;
 //using System.Security.Claims;
 //using System.Text.RegularExpressions;
@@ -28,7 +26,7 @@
 //    private readonly IBookingService _bookings;
 //    private readonly IWebHostEnvironment _environment;
 //    private readonly IConfiguration _configuration;
-//    private const string InvoiceFlowVersion = "invoice-delivery-v4";
+//    private const string InvoiceFlowVersion = "invoice-delivery-v7-single-voucher";
 
 //    public AdminSettlementController(SqlHelper db, IEmailSender email, ILogger<AdminSettlementController> logger,
 //        IBookingService bookings, IWebHostEnvironment environment, IConfiguration configuration)
@@ -57,9 +55,8 @@
 //    }
 
 //    private sealed record InvoiceData(string ReferenceId, string? AccountEmail, string AccountName,
-//        string Description, string ServiceDate, decimal Amount, string Currency, string? ReceiptReference,
-//        string? CollectionMethod, decimal? RoomSubtotal, decimal? AddonsTotal, decimal? DiscountAmount,
-//        decimal? TaxTotal, string InvoiceStatus);
+//        decimal Amount, string Currency, string? ReceiptReference, string? CollectionMethod,
+//        string InvoiceStatus, DiningInvoiceData? Dining, byte[]? PaymentKey);
 
 //    private static bool ValidKind(string kind) => kind is "stay" or "dining";
 //    private static bool ValidReference(string? reference) => reference is not null && reference.Length <= 20 &&
@@ -161,11 +158,18 @@
 //            try
 //            {
 //                var invoice = await GetInvoiceAsync(kind, referenceId);
-//                if (invoice is not null) (invoiceStatus, invoiceError) = await SendInvoiceAsync(kind, invoice, allowRetry: false);
-//                else if (request.Action == "complete")
+//                if (invoice is not null)
+//                {
+//                    // A separate Pay On Resort may already have delivered the PDF while seated.
+//                    if (kind == "dining" && invoice.InvoiceStatus == "Sent")
+//                        invoiceStatus = "AlreadySent";
+//                    else
+//                        (invoiceStatus, invoiceError) = await SendInvoiceAsync(kind, invoice, allowRetry: false);
+//                }
+//                else if (kind == "dining" || request.Action == "complete")
 //                {
 //                    invoiceStatus = "Unavailable";
-//                    invoiceError = "[INVOICE_DATA] Completion saved, but no eligible settled invoice was returned by the database.";
+//                    invoiceError = "[INVOICE_DATA] Settlement saved, but no eligible settled invoice was returned by the database.";
 //                }
 //            }
 //            catch (Exception)
@@ -190,8 +194,7 @@
 //        if (!ValidKind(kind) || !ValidReference(referenceId)) return BadRequest(new ErrorResponseDto("Invalid reservation."));
 //        if (AdminUserId <= 0) return Forbid();
 //        var invoice = await GetInvoiceAsync(kind, referenceId);
-//        if (invoice is null) return Conflict(new ErrorResponseDto("Complete and settle the reservation before sending its invoice."));
-//        if (resend && kind != "stay") return BadRequest(new ErrorResponseDto("Corrected PDF resend is only available for accommodation."));
+//        if (invoice is null) return Conflict(new ErrorResponseDto("Confirm the dining payment or complete the paid stay before sending its invoice."));
 //        var (status, error) = await SendInvoiceAsync(kind, invoice, allowRetry: true, allowResend: resend);
 //        return Ok(new
 //        {
@@ -214,25 +217,22 @@
 //            _logger.LogError("Invoice diagnostics database lookup failed ({ExceptionType}).", ex.GetType().Name);
 //            return StatusCode(500, new ErrorResponseDto("[INVOICE_DATA] Could not read the settled invoice from the database."));
 //        }
-//        if (invoice is null) return Conflict(new ErrorResponseDto("[INVOICE_DATA] Complete and settle the reservation before testing its invoice."));
+//        if (invoice is null) return Conflict(new ErrorResponseDto("[INVOICE_DATA] Confirm the dining payment or complete the paid stay before testing its invoice."));
 //        var validEmail = TryGetAccountAddress(invoice.AccountEmail, out _);
-//        string pdfStatus = kind == "stay" ? "Failed" : "Not required for dining";
+//        string pdfStatus = "Failed";
 //        string? pdfError = null;
 //        int? pdfBytes = null;
-//        if (kind == "stay")
+//        try
 //        {
-//            try
-//            {
-//                var pdf = await BuildStayPdfAsync(invoice);
-//                pdfStatus = "Passed";
-//                pdfBytes = pdf.Length;
-//            }
-//            catch (StayInvoicePdfException ex) { pdfError = $"[{ex.Code}] {ex.Message}"; }
-//            catch (Exception ex)
-//            {
-//                _logger.LogError("Invoice diagnostic PDF failed ({ExceptionType}).", ex.GetType().Name);
-//                pdfError = "[PDF_PREPARATION] PDF preparation failed. Check the backend log.";
-//            }
+//            var pdf = await BuildPdfAsync(invoice, diagnostic: true);
+//            pdfStatus = "Passed";
+//            pdfBytes = pdf.Length;
+//        }
+//        catch (StayInvoicePdfException ex) { pdfError = $"[{ex.Code}] {ex.Message}"; }
+//        catch (Exception ex)
+//        {
+//            _logger.LogError("Invoice diagnostic PDF failed ({ExceptionType}).", ex.GetType().Name);
+//            pdfError = "[PDF_PREPARATION] PDF preparation failed. Check the backend log.";
 //        }
 //        EmailResult smtp;
 //        if (_email is SmtpEmailSender sender)
@@ -259,35 +259,90 @@
 //    public async Task<IActionResult> InvoiceDocument(string kind, string referenceId)
 //    {
 //        if (!ValidKind(kind) || !ValidReference(referenceId)) return BadRequest(new ErrorResponseDto("Invalid reservation."));
-//        var invoice = await GetInvoiceAsync(kind, referenceId);
-//        if (invoice is null) return Conflict(new ErrorResponseDto("Complete and settle the reservation before downloading its invoice."));
-//        if (kind == "stay")
+//        if (AdminUserId <= 0) return Forbid();
+//        try
 //        {
-//            try
-//            {
-//                var pdf = await BuildStayPdfAsync(invoice);
-//                return Ok(new { pdfBase64 = Convert.ToBase64String(pdf), filename = $"Aviora-Invoice-{referenceId}.pdf" });
-//            }
-//            catch (StayInvoicePdfException ex)
-//            {
-//                _logger.LogWarning("Stay invoice PDF blocked: {Code}.", ex.Code);
-//                return StatusCode(500, new ErrorResponseDto(ex.Message));
-//            }
-//            catch (Exception ex)
-//            {
-//                _logger.LogError("Stay invoice PDF generation failed ({ExceptionType}). Check renderer installation, logo and booking totals.", ex.GetType().Name);
-//                return StatusCode(500, new ErrorResponseDto("The original invoice PDF could not be generated. Check server invoice configuration and booking totals."));
-//            }
+//            var invoice = await GetInvoiceAsync(kind, referenceId);
+//            if (invoice is null)
+//                return Conflict(new ErrorResponseDto("Confirm the dining payment or complete the paid stay before downloading its invoice."));
+//            var pdf = await BuildPdfAsync(invoice);
+//            return Ok(new { pdfBase64 = Convert.ToBase64String(pdf), filename = $"Aviora-Invoice-{invoice.ReferenceId}.pdf" });
 //        }
-//        return Ok(new { html = BuildInvoice(kind, invoice).Html, filename = $"Aviora-Invoice-{referenceId}.html" });
+//        catch (StayInvoicePdfException ex)
+//        {
+//            _logger.LogWarning("Invoice PDF blocked: {Code}.", ex.Code);
+//            return StatusCode(500, new ErrorResponseDto(ex.Message));
+//        }
+//        catch (Exception ex)
+//        {
+//            _logger.LogError("Invoice PDF generation failed ({ExceptionType}).", ex.GetType().Name);
+//            return StatusCode(500, new ErrorResponseDto("The PDF could not be prepared. Check the invoice database migration and server configuration."));
+//        }
 //    }
 
 //    private Task<InvoiceData?> GetInvoiceAsync(string kind, string reference) =>
 //        _db.QuerySingleAsync("dbo.usp_Admin_Settlement_InvoiceData", p => AddKey(p, kind, reference), r =>
-//            new InvoiceData(Str(r, "ReferenceId"), NullableString(r, "AccountEmail"), Str(r, "AccountName"),
-//                Str(r, "Description"), Str(r, "ServiceDate"), r.GetDecimal(r.GetOrdinal("Amount")), Str(r, "Currency").Trim(),
-//                NullableString(r, "ReceiptReference"), NullableString(r, "CollectionMethod"), NullableDecimal(r, "RoomSubtotal"),
-//                NullableDecimal(r, "AddonsTotal"), NullableDecimal(r, "DiscountAmount"), NullableDecimal(r, "TaxTotal"), Str(r, "InvoiceStatus")));
+//        {
+//            var id = Str(r, "ReferenceId");
+//            var amount = r.GetDecimal(r.GetOrdinal("Amount"));
+//            var currency = Str(r, "Currency").Trim();
+//            var receipt = NullableString(r, "ReceiptReference");
+//            var method = NullableString(r, "CollectionMethod");
+//            DiningInvoiceData? dining = null;
+//            if (kind == "dining")
+//            {
+//                dining = new DiningInvoiceData(id, Str(r, "Description"), Str(r, "DiningDate"),
+//                    Str(r, "SittingTime"), r.GetInt32(r.GetOrdinal("PartySize")), Str(r, "GuestName"),
+//                    Str(r, "GuestEmail"), NullableString(r, "Phone"), NullableString(r, "Occasion"),
+//                    r.GetInt32(r.GetOrdinal("NoticeHours")),
+//                    Str(r, "DiningStatus"), Str(r, "InvoiceDate"),
+//                    NullableString(r, "DietaryNotes"), NullableString(r, "SpecialRequests"));
+//            }
+//            return new InvoiceData(id, NullableString(r, "AccountEmail"), Str(r, "AccountName"),
+//                amount, currency, receipt, method, Str(r, "InvoiceStatus"), dining,
+//                dining is null ? null : r.GetFieldValue<byte[]>(r.GetOrdinal("PaymentKey")));
+//        });
+
+//    // The browser, download and SMTP attachment must all use the same issued bytes.
+//    // Never hold a SQL transaction while the frontend is rendering or SMTP is running.
+//    private async Task<byte[]> BuildPdfAsync(InvoiceData invoice, bool diagnostic = false)
+//    {
+//        if (invoice.Dining is not { } dining) return await BuildStayPdfAsync(invoice);
+//        if (diagnostic)
+//            return await StayInvoicePdfRenderer.RenderDiningAsync(dining, _environment, _configuration, _logger);
+
+//        var pdf = await OriginalVoucherAsync(invoice, null);
+//        if (pdf is null)
+//        {
+//            var candidate = await StayInvoicePdfRenderer.RenderDiningAsync(dining, _environment, _configuration, _logger);
+//            pdf = await OriginalVoucherAsync(invoice, candidate);
+//        }
+//        if (pdf is null || pdf.Length is < 100 or > 5000000 || !pdf.AsSpan(0, 5).SequenceEqual("%PDF-"u8))
+//            throw new StayInvoicePdfException("VOUCHER_DATA", "The stored Table Voucher is invalid. Check this payment before retrying.");
+//        return pdf;
+//    }
+
+//    private async Task<byte[]?> OriginalVoucherAsync(InvoiceData invoice, byte[]? candidate)
+//    {
+//        if (invoice.PaymentKey is not { Length: 32 })
+//            throw new StayInvoicePdfException("VOUCHER_KEY", "Install the Table Voucher SQL update and check the payment.");
+//        try
+//        {
+//            return await _db.QuerySingleAsync("dbo.usp_Admin_Dining_TableVoucher", p =>
+//            {
+//                p.Add("@ReferenceId", SqlDbType.NVarChar, 20).Value = invoice.ReferenceId;
+//                p.Add("@PaymentKey", SqlDbType.Binary, 32).Value = invoice.PaymentKey;
+//                p.Add("@Candidate", SqlDbType.VarBinary, -1).Value = (object?)candidate ?? DBNull.Value;
+//            }, r => r.GetFieldValue<byte[]>(r.GetOrdinal("PdfBytes")));
+//        }
+//        catch (SqlException ex)
+//        {
+//            _logger.LogError("Table Voucher storage failed (SQL error {Number}).", ex.Number);
+//            throw new StayInvoicePdfException("VOUCHER_STORE", ex.Number is 51051 or 51052
+//                ? "This receipt or account changed. Verify payment details before issuing the voucher."
+//                : "Check the Table Voucher SQL update and database permissions.");
+//        }
+//    }
 
 //    private async Task<byte[]> BuildStayPdfAsync(InvoiceData invoice)
 //    {
@@ -329,7 +384,7 @@
 //            {
 //                AddKey(p, kind, invoice.ReferenceId);
 //                p.Add("@AllowRetry", SqlDbType.Bit).Value = allowRetry;
-//                p.Add("@AllowResend", SqlDbType.Bit).Value = allowResend && kind == "stay";
+//                p.Add("@AllowResend", SqlDbType.Bit).Value = allowResend;
 //            });
 //        }
 //        catch (SqlException ex)
@@ -359,29 +414,33 @@
 //                error = "[SMTP_CONFIG] SMTP is disabled or the host/sender is missing. Check the Email configuration.";
 //            else
 //            {
-//                EmailResult sent;
-//                if (kind == "stay")
+//                stage = "PDF_PREPARATION";
+//                var pdf = await BuildPdfAsync(fresh);
+//                _logger.LogInformation("Invoice PDF ready ({Length} bytes). Starting SMTP submission.", pdf.Length);
+//                stage = "SMTP_SUBMISSION";
+//                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(660));
+//                var message = "Please find your Aviora Resort invoice attached as a PDF.";
+//                if (fresh.Dining is not null)
 //                {
-//                    stage = "PDF_PREPARATION";
-//                    var pdf = await BuildStayPdfAsync(fresh);
-//                    _logger.LogInformation("Invoice PDF generated successfully ({Length} bytes). Starting SMTP submission.", pdf.Length);
-//                    stage = "SMTP_SUBMISSION";
-//                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(660));
-//                    sent = await _email.SendWithPdfAsync(address!.Address, fresh.AccountName.Trim(),
-//                        $"Aviora Resort invoice {fresh.ReferenceId}",
-//                        "<p>Dear Guest,</p><p>Please find your Aviora Resort invoice attached as a PDF.</p><p>Thank you for choosing Aviora Resort.</p>",
-//                        "Dear Guest,\n\nPlease find your Aviora Resort invoice attached as a PDF.\n\nThank you for choosing Aviora Resort.",
-//                        pdf, $"Aviora-Invoice-{fresh.ReferenceId}.pdf", timeout.Token);
+//                    // Preserve the original Table Voucher. POS payment belongs to the receipt message.
+//                    var amount = fresh.Amount.ToString("N2", System.Globalization.CultureInfo.InvariantCulture);
+//                    var method = fresh.CollectionMethod switch
+//                    {
+//                        "cash" => "Cash at Resort",
+//                        "card" => "Card at Resort",
+//                        _ => "No charge"
+//                    };
+//                    message = $"Your dining invoice for {fresh.ReferenceId} is attached as a PDF. " +
+//                        $"Amount paid at the restaurant: {fresh.Currency} {amount}. " +
+//                        $"Method: {method}. Receipt reference: {fresh.ReceiptReference}. " +
+//                        "Total Due Online on the voucher refers only to the online reservation charge.";
 //                }
-//                else
-//                {
-//                    stage = "DINING_INVOICE";
-//                    var content = BuildInvoice(kind, fresh);
-//                    stage = "SMTP_SUBMISSION";
-//                    using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-//                    sent = await _email.SendAsync(address!.Address, fresh.AccountName.Trim(),
-//                        $"Aviora Resort invoice {fresh.ReferenceId}", content.Html, content.Text, cancellationToken: timeout.Token);
-//                }
+//                var html = System.Net.WebUtility.HtmlEncode(message);
+//                var sent = await _email.SendWithPdfAsync(address!.Address, fresh.AccountName.Trim(),
+//                    $"Aviora Resort invoice {fresh.ReferenceId}",
+//                    $"<p>Dear Guest,</p><p>{html}</p><p>Thank you for choosing Aviora Resort.</p>",
+//                    $"Dear Guest,\n\n{message}\n\nThank you for choosing Aviora Resort.",
+//                    pdf, $"Aviora-Invoice-{fresh.ReferenceId}.pdf", timeout.Token);
 //                status = sent.Sent ? "Sent" : "Failed";
 //                if (!sent.Sent) error = sent.Error ?? "[SMTP_SUBMISSION] SMTP did not confirm acceptance. Verify delivery before retrying.";
 //            }
@@ -414,43 +473,6 @@
 //        return ("Unknown", status == "Sent"
 //            ? "[STATUS_SAVE] SMTP accepted the email, but the delivery status could not be saved. Do not resend until delivery has been verified."
 //            : $"[STATUS_SAVE] Delivery status could not be saved. {error ?? "Check the backend log before retrying."}");
-//    }
-
-//    private static (string Html, string Text) BuildInvoice(string kind, InvoiceData invoice)
-//    {
-//        static string H(string? value) => WebUtility.HtmlEncode(value ?? "");
-//        string Money(decimal value) => $"{invoice.Currency} {value.ToString("N2", CultureInfo.InvariantCulture)}";
-//        var lines = new List<(string Label, string Value)>
-//        {
-//            ("Invoice / reservation reference", invoice.ReferenceId),
-//            ("Service", invoice.Description),
-//            ("Service date", invoice.ServiceDate)
-//        };
-//        if (kind == "stay")
-//        {
-//            if (invoice.RoomSubtotal.HasValue) lines.Add(("Accommodation subtotal", Money(invoice.RoomSubtotal.Value)));
-//            if (invoice.AddonsTotal.HasValue) lines.Add(("Add-ons", Money(invoice.AddonsTotal.Value)));
-//            if (invoice.DiscountAmount.HasValue) lines.Add(("Discount", Money(invoice.DiscountAmount.Value)));
-//            if (invoice.TaxTotal.HasValue) lines.Add(("Recorded taxes", Money(invoice.TaxTotal.Value)));
-//        }
-//        else lines.Add(("Final dining bill (POS total)", Money(invoice.Amount)));
-//        lines.Add(("Total", Money(invoice.Amount)));
-//        lines.Add(("Payment status", invoice.Amount == 0 ? "No charge" : "Paid"));
-//        lines.Add(("Amount outstanding", Money(0)));
-//        lines.Add(("Collection method", invoice.CollectionMethod switch
-//        {
-//            "cash" => "Cash at Resort",
-//            "card" => "Card at Resort",
-//            "waived" => "No charge",
-//            _ => invoice.Amount == 0 ? "No charge" : "Recorded receipt"
-//        }));
-//        if (!string.IsNullOrWhiteSpace(invoice.ReceiptReference)) lines.Add(("Receipt reference", invoice.ReceiptReference));
-//        var rows = string.Join("", lines.Select(x => $"<tr><td style='padding:10px;border-bottom:1px solid #e8e0d7;color:#5f5147'>{H(x.Label)}</td><td style='padding:10px;text-align:right;border-bottom:1px solid #e8e0d7;font-weight:600'>{H(x.Value)}</td></tr>"));
-//        var note = kind == "dining" ? "The final bill is based on the amount entered from the resort's POS bill. Retain the original itemized tax receipt where applicable." : "This invoice reflects the stored accommodation booking totals and recorded payment.";
-//        var name = string.IsNullOrWhiteSpace(invoice.AccountName) ? "Guest" : invoice.AccountName.Trim();
-//        var html = $"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Aviora Resort invoice {H(invoice.ReferenceId)}</title></head><body style='margin:0;padding:20px;background:#f6f3ee;color:#261d16;font-family:Arial,sans-serif'><main style='max-width:640px;margin:auto;background:#fff;border:1px solid #e8e0d7;border-radius:14px;padding:24px'><div style='background:#302116;color:#fff;padding:20px;border-radius:8px'><strong style='font-size:24px'>Aviora Resort</strong><p style='margin:8px 0 0'>Payment invoice</p></div><p>Dear {H(name)},</p><p>Thank you for visiting Aviora Resort. Your completed reservation invoice is below.</p><table style='width:100%;border-collapse:collapse'>{rows}</table><p style='font-size:13px;color:#5f5147'>{H(note)}</p><p>Thank you, Aviora Resort Administration</p></main></body></html>";
-//        var text = $"Aviora Resort - Payment invoice\nDear {name},\n\n" + string.Join("\n", lines.Select(x => $"{x.Label}: {x.Value}")) + $"\n\n{note}\nThank you, Aviora Resort Administration";
-//        return (html, text);
 //    }
 //}
 
@@ -518,9 +540,6 @@ public sealed class AdminSettlementController : ControllerBase
     private static bool ValidKind(string kind) => kind is "stay" or "dining";
     private static bool ValidReference(string? reference) => reference is not null && reference.Length <= 20 &&
         Regex.IsMatch(reference, @"\A[A-Za-z0-9][A-Za-z0-9-]{0,19}\z");
-    private static bool ValidReceipt(string? receipt) => receipt is not null &&
-        Regex.IsMatch(receipt, @"\A(?![0-9]{13,19}\z)[A-Za-z0-9][A-Za-z0-9._/\-]{0,79}\z") &&
-        !(Regex.IsMatch(receipt, @"\A[0-9._/\-]+\z") && Regex.Replace(receipt, @"[^0-9]", "").Length is >= 13 and <= 19);
     private int AdminUserId => int.TryParse(User.FindFirstValue("uid"), out var id) ? id : 0;
 
     private static string? NullableString(SqlDataReader r, string name)
@@ -575,7 +594,7 @@ public sealed class AdminSettlementController : ControllerBase
             return BadRequest(new ErrorResponseDto("Invalid settlement details."));
         if (AdminUserId <= 0) return Forbid();
         var receipt = request.ReceiptReference?.Trim();
-        if (request.Confirmed && (!ValidReceipt(receipt) ||
+        if (request.Confirmed && (!AvioraResort.Security.ReceiptPolicy.ValidReceipt(receipt) ||
             (request.Amount == 0 ? request.CollectionMethod != "waived" : request.CollectionMethod is not ("cash" or "card"))))
             return BadRequest(new ErrorResponseDto("Choose the actual collection method and enter a valid receipt reference. Do not enter card details."));
         if (request.Action == "bill" && request.Confirmed)
@@ -873,6 +892,14 @@ public sealed class AdminSettlementController : ControllerBase
             {
                 stage = "PDF_PREPARATION";
                 var pdf = await BuildPdfAsync(fresh);
+                // Rendering can take time. Re-read the linked account immediately before SMTP.
+                var verified = await GetInvoiceAsync(kind, invoice.ReferenceId);
+                if (verified is null || verified.ReferenceId != fresh.ReferenceId ||
+                    verified.Amount != fresh.Amount || verified.Currency != fresh.Currency ||
+                    verified.ReceiptReference != fresh.ReceiptReference ||
+                    !string.Equals(verified.AccountEmail, fresh.AccountEmail, StringComparison.OrdinalIgnoreCase) ||
+                    !Enumerable.SequenceEqual(verified.PaymentKey ?? Array.Empty<byte>(), fresh.PaymentKey ?? Array.Empty<byte>()))
+                    throw new StayInvoicePdfException("RECIPIENT_CHANGED", "The invoice or recipient changed. Review this payment before retrying.");
                 _logger.LogInformation("Invoice PDF ready ({Length} bytes). Starting SMTP submission.", pdf.Length);
                 stage = "SMTP_SUBMISSION";
                 using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(660));

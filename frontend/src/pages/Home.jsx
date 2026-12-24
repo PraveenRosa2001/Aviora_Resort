@@ -1713,7 +1713,7 @@ export default function Home() {
 
               {/* CTA */}
               <Link
-                to="/booking"
+                to="/rooms-villas"
                 id="hero-booking-cta"
                 className="flex items-center justify-center px-14 py-4 mx--8 bg-primary text-white text-xs font-semibold uppercase tracking-widest whitespace-nowrap hover:bg-primary-container transition-colors duration-300 cursor-pointer shadow-xs"
                 style={{ fontFamily: "var(--font-body)" }}

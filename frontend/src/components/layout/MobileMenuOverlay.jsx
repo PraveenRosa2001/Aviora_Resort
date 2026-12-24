@@ -9,9 +9,8 @@ import { selectCurrentUser, selectIsAuthenticated, logout } from '../../features
 const menuLinks = [
   { label: 'The Estate',   to: '/' },
   { label: 'Villas',       to: '/rooms-villas' },
-  { label: 'Wellness',     to: '/wellness' },
   { label: 'Dining',       to: '/dining' },
-  // { label: 'Experiences',  to: '/sustainability' },
+  { label: 'Experiences',  to: '/sustainability' },
   // { label: 'Gallery',      to: '/gallery' },
   { label: 'Contact',      to: '/contact' },
 ];

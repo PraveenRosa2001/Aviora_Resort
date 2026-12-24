@@ -53,7 +53,11 @@ const orbitDots = Array.from({ length: 3 }, (_, i) => ({
   size: 3 - i * 0.5,
 }));
 
-export default function LoadingScreen({ onComplete }) {
+export default function LoadingScreen({
+  onComplete,
+  loadingText = "Preparing your experience",
+  completeText = "Welcome to Paradise",
+}) {
   const [isVisible, setIsVisible] = useState(true);
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState("loading"); // loading | complete | exiting
@@ -61,6 +65,8 @@ export default function LoadingScreen({ onComplete }) {
 
   useEffect(() => {
     const start = Date.now();
+    let completeTimer = null;
+    let exitTimer = null;
 
     const tick = setInterval(() => {
       setProgress((prev) => {
@@ -85,14 +91,16 @@ export default function LoadingScreen({ onComplete }) {
       setProgress(100);
       clearInterval(tick);
       setPhase("complete");
-      setTimeout(() => {
+      completeTimer = setTimeout(() => {
         setPhase("exiting");
-        setTimeout(() => setIsVisible(false), 200);
+        exitTimer = setTimeout(() => setIsVisible(false), 200);
       }, 600);
     }, MIN_DISPLAY);
 
     return () => {
       clearTimeout(timer);
+      if (completeTimer) clearTimeout(completeTimer);
+      if (exitTimer) clearTimeout(exitTimer);
       clearInterval(tick);
     };
   }, []);
@@ -310,8 +318,8 @@ export default function LoadingScreen({ onComplete }) {
                     transition={{ duration: 0.3 }}
                   >
                     {phase === "complete" || phase === "exiting"
-                      ? "Welcome to Paradise"
-                      : "Preparing your experience"}
+                      ? completeText
+                      : loadingText}
                   </motion.span>
                 </AnimatePresence>
               </motion.span>

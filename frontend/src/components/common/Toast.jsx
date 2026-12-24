@@ -187,7 +187,18 @@ export function ToastProvider({ children }) {
       title: options.title,
     };
 
-    setToasts((prev) => [...prev, newToast]);
+    setToasts((prev) => {
+      const existing = prev[0];
+      if (
+        existing &&
+        existing.message === newToast.message &&
+        existing.type === newToast.type &&
+        existing.title === newToast.title
+      ) {
+        return prev;
+      }
+      return [newToast];
+    });
     return id;
   }, []);
 

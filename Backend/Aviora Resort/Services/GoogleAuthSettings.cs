@@ -1,21 +1,23 @@
-﻿namespace AvioraResort.Services;
+﻿// Backend/Aviora Resort/Services/GoogleAuthSettings.cs
+using System.Text.RegularExpressions;
 
-/// <summary>
-/// Bound from the "GoogleAuth" section.
-///
-/// ClientId is PUBLIC by design — it is compiled into the frontend bundle and
-/// sent to Google in the open. It is not a secret and does not belong in user
-/// secrets.
-///
-/// The client SECRET is a different thing entirely, and this flow does not use
-/// it. Google Identity Services returns an ID token directly to the browser;
-/// the server verifies that token's signature against Google's published
-/// keys. There is no authorization-code exchange, so there is nothing here an
-/// attacker could steal.
-/// </summary>
+namespace AvioraResort.Services;
+
+/// <summary>One public Google web client ID for the config endpoint and token audience.</summary>
 public class GoogleAuthSettings
 {
-    public string ClientId { get; set; } = string.Empty;
+    private string _clientId = string.Empty;
 
-    public bool IsConfigured => !string.IsNullOrWhiteSpace(ClientId);
+    public string ClientId
+    {
+        get => _clientId;
+        set => _clientId = (value ?? string.Empty).Trim();
+    }
+
+    // Blank, partial, or malformed settings must never disable audience validation.
+    // This is a format check. Ownership is verified by Google and the ID token validator.
+    public bool IsConfigured =>
+        ClientId.Length is > 0 and <= 256 &&
+        Regex.IsMatch(ClientId, @"\A[A-Za-z0-9_-]+\.apps\.googleusercontent\.com\z",
+            RegexOptions.CultureInvariant);
 }
