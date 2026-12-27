@@ -945,8 +945,8 @@ export default function AdminDashboard() {
   } = useGetAdminBookingsQuery({
     search: searchQuery.trim() || undefined,
     status: statusFilter === "all" ? undefined : statusFilter,
-    page: currentPage,
-    pageSize: ROWS_PER_PAGE,
+    page: 1,
+    pageSize: 100,
   }, { skip: activeTab !== "reservations", skipPollingIfUnfocused: true, pollingInterval: 30000, refetchOnFocus: true, refetchOnMountOrArgChange: true });
 
   const [setBookingStatus, { isLoading: statusSaving }] =
@@ -1014,12 +1014,20 @@ export default function AdminDashboard() {
     },
   }));
 
-  /* usp_Admin_Booking_Search already filtered on the reference, guest name,
-     email and villa name, so there is nothing left to do here. */
-  const filteredReservations = allReservations;
-  const settlements = useSettlementLookup("stay", activeTab === "reservations" ? allReservations : []);
-
-  const totalReservationCount = bookingPage?.totalCount ?? 0;
+  const totalReservationCount = bookingPage?.totalCount ?? allReservations.length;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(allReservations.length / ROWS_PER_PAGE),
+  );
+  const safePage = Math.min(currentPage, totalPages);
+  const filteredReservations = allReservations.slice(
+    (safePage - 1) * ROWS_PER_PAGE,
+    safePage * ROWS_PER_PAGE,
+  );
+  const settlements = useSettlementLookup(
+    "stay",
+    activeTab === "reservations" ? filteredReservations : [],
+  );
 
   /* Setting Cancelled here runs the same procedure a guest cancellation does,
      so the villa's nights are released either way - a desk cancellation
@@ -1500,17 +1508,13 @@ export default function AdminDashboard() {
               </div>
 
               {/* Pagination Footer (10 rows per sheet) */}
-              {totalReservationCount > 0 && (() => {
-                const totalPages = Math.max(
-                  1,
-                  Math.ceil(totalReservationCount / ROWS_PER_PAGE),
-                );
-                const startRow = (currentPage - 1) * ROWS_PER_PAGE + 1;
+              {allReservations.length > 0 && (() => {
+                const startRow = (safePage - 1) * ROWS_PER_PAGE + 1;
                 const endRow = Math.min(
-                  currentPage * ROWS_PER_PAGE,
-                  totalReservationCount,
+                  safePage * ROWS_PER_PAGE,
+                  allReservations.length,
                 );
-                const pageList = buildPageList(currentPage, totalPages);
+                const pageList = buildPageList(safePage, totalPages);
 
                 return (
                   <div className="px-5 py-3.5 border-t border-outline-variant/20 bg-surface-container-low/50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -1536,7 +1540,7 @@ export default function AdminDashboard() {
                         onClick={() =>
                           setCurrentPage((p) => Math.max(1, p - 1))
                         }
-                        disabled={currentPage <= 1}
+                        disabled={safePage <= 1}
                         aria-label="Previous sheet"
                         className="w-8 h-8 rounded-lg border border-outline-variant/40 bg-white text-deep-wood/75 hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                       >
@@ -1557,11 +1561,11 @@ export default function AdminDashboard() {
                             type="button"
                             onClick={() => setCurrentPage(entry)}
                             aria-current={
-                              currentPage === entry ? "page" : undefined
+                              safePage === entry ? "page" : undefined
                             }
                             className={[
                               "min-w-[32px] h-8 px-2.5 rounded-lg border text-xs font-bold transition-all cursor-pointer tabular-nums",
-                              currentPage === entry
+                              safePage === entry
                                 ? "bg-primary text-white border-primary shadow-xs"
                                 : "bg-white text-deep-wood/75 border-outline-variant/40 hover:border-primary/50 hover:text-primary",
                             ].join(" ")}
@@ -1576,7 +1580,7 @@ export default function AdminDashboard() {
                         onClick={() =>
                           setCurrentPage((p) => Math.min(totalPages, p + 1))
                         }
-                        disabled={currentPage >= totalPages}
+                        disabled={safePage >= totalPages}
                         aria-label="Next sheet"
                         className="w-8 h-8 rounded-lg border border-outline-variant/40 bg-white text-deep-wood/75 hover:border-primary/50 hover:text-primary flex items-center justify-center transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                       >
